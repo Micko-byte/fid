@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { useEffect, useRef } from "react";
+
 // Round trig output: raw floats serialize differently server vs client and trip
 // a hydration mismatch on the SVG coordinate attributes.
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -204,9 +206,106 @@ export function InstitutionsGraphic({ size = "100%", className, style }: Graphic
 }
 
 /* ── Who We Are — Insight → Strategy → Impact converging mark ── */
+
+/**
+ * Draws the mark when it is scrolled to: the three arcs stroke themselves in,
+ * then the convergence core, then the anchor nodes.
+ *
+ * States are assigned from script onto CSS transitions rather than run as
+ * keyframes, and a settle drops the transition once the draw is due — the same
+ * reason as LogoReveal, so a webview with a stopped animation clock still ends
+ * on the finished mark instead of a blank frame. Under reduced motion nothing
+ * travels; the whole mark simply fades up.
+ */
+function useDrawOnView(ref: React.RefObject<SVGSVGElement | null>) {
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const arcs = Array.from(svg.querySelectorAll<SVGPathElement>(".wwa-arc"));
+    const pops = Array.from(svg.querySelectorAll<SVGElement>(".wwa-pop"));
+
+    if (reduced) {
+      svg.style.transition = "none";
+      svg.style.opacity = "0";
+    } else {
+      arcs.forEach((p) => {
+        const len = p.getTotalLength();
+        p.style.transition = "none";
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+      });
+      pops.forEach((el) => {
+        el.style.transition = "none";
+        el.style.opacity = "0";
+      });
+    }
+
+    let played = false;
+    let settle = 0;
+    const play = () => {
+      if (played) return;
+      played = true;
+
+      if (reduced) {
+        svg.style.transition = "opacity 900ms ease-out";
+        svg.style.opacity = "1";
+      } else {
+        arcs.forEach((p, i) => {
+          p.style.transition = `stroke-dashoffset 1100ms cubic-bezier(0.16,1,0.3,1) ${i * 140}ms`;
+          p.style.strokeDashoffset = "0";
+        });
+        pops.forEach((el, i) => {
+          el.style.transition = `opacity 620ms ease-out ${520 + i * 90}ms`;
+          el.style.opacity = el.dataset.op ?? "1";
+        });
+      }
+
+      settle = window.setTimeout(() => {
+        svg.style.transition = "none";
+        svg.style.opacity = "1";
+        arcs.forEach((p) => {
+          p.style.transition = "none";
+          p.style.strokeDashoffset = "0";
+          p.style.strokeDasharray = "";
+        });
+        pops.forEach((el) => {
+          el.style.transition = "none";
+          el.style.opacity = el.dataset.op ?? "1";
+        });
+      }, 2600);
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      play();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          play();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(svg);
+    // Backstop, so the mark can never stay half-drawn if the observer is dead.
+    const fallback = window.setTimeout(play, 2800);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(fallback);
+      window.clearTimeout(settle);
+    };
+  }, [ref]);
+}
+
 export function WhoWeAreGraphic({ size = "100%", className, style }: GraphicProps) {
+  const ref = useRef<SVGSVGElement>(null);
+  useDrawOnView(ref);
   return (
-    <svg viewBox="0 0 600 600" width={size} height={size} className={className} style={style} role="img" aria-label="">
+    <svg ref={ref} viewBox="0 0 600 600" width={size} height={size} className={className} style={style} role="img" aria-label="">
       <Keyframes />
       <defs>
         <radialGradient id="who-glow" cx="0.5" cy="0.5" r="0.6">
@@ -223,19 +322,19 @@ export function WhoWeAreGraphic({ size = "100%", className, style }: GraphicProp
 
       {/* three converging arcs: insight, strategy, impact */}
       <g fill="none" strokeWidth="3" className="fid-anim" style={{ animation: "fid-drift 8s ease-in-out infinite" }}>
-        <path d="M120 180 Q300 60 480 180" stroke="url(#who-line)" opacity="0.8" />
-        <path d="M120 300 Q300 180 480 300" stroke="url(#who-line)" opacity="0.65" />
-        <path d="M120 420 Q300 300 480 420" stroke="url(#who-line)" opacity="0.5" />
+        <path className="wwa-arc" d="M120 180 Q300 60 480 180" stroke="url(#who-line)" opacity="0.8" />
+        <path className="wwa-arc" d="M120 300 Q300 180 480 300" stroke="url(#who-line)" opacity="0.65" />
+        <path className="wwa-arc" d="M120 420 Q300 300 480 420" stroke="url(#who-line)" opacity="0.5" />
       </g>
 
       {/* central convergence mark */}
-      <circle cx="300" cy="300" r="60" fill="none" stroke={BURGUNDY} strokeWidth="2.5" opacity="0.8" />
-      <circle cx="300" cy="300" r="20" fill={BURGUNDY} opacity="0.85" />
-      <circle cx="300" cy="300" r="110" fill="none" stroke={GOLD} strokeWidth="1.2" strokeDasharray="3 7" opacity="0.6" className="fid-anim" style={{ animation: "fid-dash 9s linear infinite" }} />
+      <circle className="wwa-pop" data-op="0.8" cx="300" cy="300" r="60" fill="none" stroke={BURGUNDY} strokeWidth="2.5" opacity="0.8" />
+      <circle className="wwa-pop" data-op="0.85" cx="300" cy="300" r="20" fill={BURGUNDY} opacity="0.85" />
+      <circle className="wwa-pop fid-anim" data-op="0.6" cx="300" cy="300" r="110" fill="none" stroke={GOLD} strokeWidth="1.2" strokeDasharray="3 7" opacity="0.6" style={{ animation: "fid-dash 9s linear infinite" }} />
 
       {/* labels' anchor nodes */}
       {[[120, 180], [120, 300], [120, 420], [480, 180], [480, 300], [480, 420]].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="6" fill={i % 2 ? GOLD : BURGUNDY} className="fid-anim" style={{ animation: `fid-pulse ${4 + (i % 3)}s ease-in-out infinite` }} />
+        <circle key={i} className="wwa-pop fid-anim" data-op="0.9" cx={cx} cy={cy} r="6" fill={i % 2 ? GOLD : BURGUNDY} style={{ animation: `fid-pulse ${4 + (i % 3)}s ease-in-out infinite` }} />
       ))}
     </svg>
   );

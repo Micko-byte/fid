@@ -1,6 +1,12 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "fid-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3001 }
+    { "name": "fid-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3001 },
+    { "name": "alternate-web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/neggarman/alternate-style-hub", "run", "dev"], "port": 8080 },
+    { "name": "gaze", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/gaze", "run", "dev"], "port": 3000 },
+    { "name": "naturesbest", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/naturesbest-web", "run", "dev", "--", "-p", "3010"], "port": 3010 },
+    { "name": "nia", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/nia", "run", "dev", "--", "-p", "3020"], "port": 3020 },
+    { "name": "isle", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/isle", "run", "dev", "--", "-p", "3300"], "port": 3300 },
+    { "name": "gaze-prod", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/gaze", "run", "start", "--", "-p", "3002"], "port": 3002 }
   ]
 }
