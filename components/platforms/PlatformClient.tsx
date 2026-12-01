@@ -480,7 +480,7 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
           </div>
         </section>
       </main>
-      {p.slug === "suhba-series" ? <PressLinks campaigns={["suhba-series"]} /> : null}
+      {p.slug === "suhba-series" ? <PressLinks campaigns={["suhba-series", "suhba-series-ii"]} /> : null}
 
       <Footer />
 
