@@ -16,6 +16,7 @@ const CAMPAIGN_ACCENT: Record<string, string> = {
   "the-perch": "#0f766e",
   "suhba-series": "#8a6a52",
   "suhba-series-ii": "#a4674a",
+  "influential-muslims": "#2f5d50",
 };
 const accentFor = (slug: string) => CAMPAIGN_ACCENT[slug] ?? "#750006";
 
