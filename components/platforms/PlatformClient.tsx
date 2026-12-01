@@ -214,6 +214,49 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
           </div>
         </section>
 
+        {/* ── Editions — only where a platform has run more than once ── */}
+        {p.editions && p.editions.length > 1 && (
+          <section style={{ paddingTop: "clamp(1rem,2vw,1.5rem)", paddingBottom: "clamp(2.5rem,5vw,4rem)" }}>
+            <div style={{ maxWidth: "1320px", margin: "0 auto", paddingLeft: "clamp(1.5rem,5vw,6rem)", paddingRight: "clamp(1.5rem,5vw,6rem)" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem", fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.28em", textTransform: "uppercase", color: p.accent }}>
+                <span aria-hidden style={{ width: "26px", height: "1px", background: p.accent, opacity: 0.7 }} />
+                Editions
+              </span>
+
+              <div className="plat-editions">
+                {p.editions.map((ed, i) => (
+                  <motion.article
+                    key={ed.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-10%" }}
+                    transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ borderTop: `1px solid ${p.accent}33`, paddingTop: "1.3rem" }}
+                  >
+                    <span style={{ fontFamily: "var(--font-body)", fontSize: "0.64rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: p.accent }}>
+                      {ed.label} · {ed.held}
+                    </span>
+                    <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.5rem,2.6vw,2.1rem)", letterSpacing: "-0.02em", color: "#1c1c1c", margin: "0.5rem 0 0" }}>
+                      {ed.title}
+                    </h3>
+                    <p style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.7, color: "rgba(28,28,28,0.68)", margin: "0.7rem 0 0", maxWidth: "46ch" }}>
+                      {ed.blurb}
+                    </p>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+            <style>{`
+              .plat-editions {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: clamp(1.5rem, 3.5vw, 3rem);
+                margin-top: clamp(1.4rem, 3vw, 2.2rem);
+              }
+            `}</style>
+          </section>
+        )}
+
         {/* ── Featured partners — section 2 for Suhba (client brief) ── */}
         {p.partners && p.partners.length > 0 && (
           <>
@@ -249,20 +292,72 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
                   Partners shaping the experience
                 </h2>
 
-                <div className="suhba-mq-mask">
-                  <div className="suhba-mq-track">
-                    {[...p.partners, ...p.partners].map((pt, i) => (
-                      <div key={i} className="suhba-mq-item">
-                        {pt.logo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={pt.logo} alt={`${pt.name} logo`} loading="lazy" />
-                        ) : (
-                          <span className="suhba-mq-wordmark" style={{ color: p.accent }}>{pt.name}</span>
+                {/* Where a platform has run in numbered editions, each edition
+                    gets its own row. Merged into one wall, a returning partner
+                    looked like two partners and the growth between editions
+                    was invisible. */}
+                {(p.editions?.length
+                  ? p.editions.map((ed) => ({
+                      key: ed.id,
+                      label: `${ed.label} · ${ed.title}`,
+                      list: p.partners!.filter((pt) => pt.edition === ed.id),
+                    }))
+                  : [{ key: "all", label: null, list: p.partners }]
+                ).map(
+                  (row) =>
+                    row.list.length > 0 && (
+                      <div key={row.key} style={{ marginBottom: "clamp(1.6rem,3vw,2.4rem)" }}>
+                        {row.label && (
+                          <span
+                            style={{
+                              display: "block",
+                              fontFamily: "var(--font-body)",
+                              fontSize: "0.64rem",
+                              fontWeight: 700,
+                              letterSpacing: "0.22em",
+                              textTransform: "uppercase",
+                              color: "rgba(28,28,28,0.45)",
+                              marginBottom: "0.9rem",
+                            }}
+                          >
+                            {row.label}
+                          </span>
                         )}
+                        <div className="suhba-mq-mask">
+                          <div className="suhba-mq-track" style={{ animationDuration: `${Math.max(24, row.list.length * 5)}s` }}>
+                            {[...row.list, ...row.list].map((pt, i) => (
+                              <div key={i} className="suhba-mq-item">
+                                {pt.logo ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img src={pt.logo} alt={`${pt.name} logo`} loading="lazy" />
+                                ) : (
+                                  <span className="suhba-mq-wordmark" style={{ color: p.accent }}>{pt.name}</span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
+                    ),
+                )}
+
+                <Link
+                  href="/partners"
+                  style={{
+                    display: "inline-block",
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.68rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: p.accent,
+                    textDecoration: "none",
+                    borderBottom: `1px solid ${p.accent}66`,
+                    paddingBottom: "2px",
+                  }}
+                >
+                  Every partner we work with
+                </Link>
               </div>
             </section>
 

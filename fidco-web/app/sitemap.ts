@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/services", 0.8),
     entry("/work", 0.9, "weekly"),
     entry("/events", 0.7),
+    entry("/partners", 0.7),
     entry("/insights", 0.7, "weekly"),
     entry("/articles", 0.7, "weekly"),
     entry("/brief", 0.6),

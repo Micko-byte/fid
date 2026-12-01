@@ -1,3 +1,19 @@
+export type EditionId = "I" | "II";
+
+export interface PlatformEdition {
+  id: EditionId;
+  /** Roman numeral as shown, e.g. "Edition I" */
+  label: string;
+  title: string;
+  /** Month and year the edition was held */
+  held: string;
+  venue?: string;
+  blurb: string;
+  /** Campaign slug in components/lib/articles.ts, for the press count */
+  pressSlug?: string;
+  gallery?: string[];
+}
+
 export interface OwnedPlatform {
   slug: string;
   num: string;
@@ -9,8 +25,13 @@ export interface OwnedPlatform {
   highlights: string[];
   /** Brand partnership opportunities */
   partnerships: string[];
-  /** Featured partners (Suhba primarily, others left empty for now) */
-  partners?: { name: string; role: string; note?: string; logo?: string }[];
+  /** Featured partners (Suhba primarily, others left empty for now).
+   *  `edition` groups them where a platform runs in numbered editions — Suhba
+   *  has run twice, and a single merged wall read as one event. */
+  partners?: { name: string; role: string; note?: string; logo?: string; edition?: EditionId }[];
+  /** Numbered editions, newest last. Only set where a platform has run more
+   *  than once and the editions are presented separately. */
+  editions?: PlatformEdition[];
   /** Photo gallery — Google Drive direct URLs or local /public paths */
   gallery?: string[];
   image: string;
@@ -24,6 +45,13 @@ export interface OwnedPlatform {
   /** Optional JSON feed for Instagram posts (e.g. behold.so) */
   igFeedUrl?: string;
 }
+
+const CDN = "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/";
+
+/** Edition I — Mother's Day, May 2026. */
+const SUHBA_I_GALLERY = Array.from({ length: 24 }, (_, i) =>
+  `${CDN}shb-${String(i + 1).padStart(2, "0")}`,
+);
 
 export const platforms: OwnedPlatform[] = [
   {
@@ -86,41 +114,53 @@ export const platforms: OwnedPlatform[] = [
       "Branded conversation segments",
       "Content and digital storytelling collaborations",
     ],
+    editions: [
+      {
+        id: "I",
+        label: "Edition I",
+        title: "Mother's Day",
+        held: "May 2026",
+        blurb:
+          "The sold-out debut. A Mother's Day gathering built around faith, financial literacy and sisterhood — the edition that established what a Suhba room feels like.",
+        pressSlug: "suhba-series",
+        gallery: SUHBA_I_GALLERY,
+      },
+      {
+        id: "II",
+        label: "Edition II",
+        title: "Becoming Her",
+        held: "October 2026",
+        blurb:
+          "Attendance doubled: over 300 women on what it means to be becoming her. Leadership, ambition and the distance between filling a room and changing it.",
+        pressSlug: "suhba-series-ii",
+      },
+    ],
     partners: [
-      { name: "ABSA La Riba", role: "Financial Partner", logo: "/logos/suhba-partners/absa.png" },
-      { name: "Gulf Bank", role: "Banking Partner", logo: "/logos/suhba-partners/gulf-bank.png" },
-      { name: "Luton Hospital Foundation", role: "Wellness & Community Partner" },
-      { name: "Kingfisher Nest Hotel", role: "Hospitality Partner", logo: "/logos/suhba-partners/kingfisher-nest-hotel.png" },
-      { name: "Goodlife Pharmacy", role: "Wellness Partner", logo: "/logos/suhba-partners/goodlife-pharmacy.png" },
-      { name: "Allso Beauty", role: "Beauty Partner", logo: "/logos/suhba-partners/allso-beauty.png" },
-      { name: "Dessert Galore", role: "Experience Partner" },
+      // ── Edition I — Mother's Day, May 2026 ──
+      { name: "ABSA La Riba", role: "Financial Partner", logo: "/logos/suhba-partners/absa.png", edition: "I" },
+      { name: "Gulf Bank", role: "Banking Partner", logo: "/logos/suhba-partners/gulf-bank.png", edition: "I" },
+      { name: "Luton Hospital Foundation", role: "Wellness & Community Partner", edition: "I" },
+      { name: "Kingfisher Nest Hotel", role: "Hospitality Partner", logo: "/logos/suhba-partners/kingfisher-nest-hotel.png", edition: "I" },
+      { name: "Goodlife Pharmacy", role: "Wellness Partner", logo: "/logos/suhba-partners/goodlife-pharmacy.png", edition: "I" },
+      { name: "Allso Beauty", role: "Beauty Partner", logo: "/logos/suhba-partners/allso-beauty.png", edition: "I" },
+      { name: "Dessert Galore", role: "Experience Partner", edition: "I" },
+
+      // ── Edition II — Becoming Her, October 2026 ──
+      // Read off the branded activations in the Edition II set (FID/shb2-*).
+      // Logo files are not in /public/logos yet, so these fall back to the
+      // wordmark treatment until the artwork comes through.
+      { name: "Safaricom Emerald", role: "Connectivity Partner", edition: "II" },
+      { name: "Takaful Insurance of Africa", role: "Insurance Partner", edition: "II" },
+      { name: "SIB Najah", role: "Ethical Investing Partner", edition: "II" },
+      { name: "Mansa X Shariah", role: "Investment Partner", edition: "II" },
+      { name: "Shell V-Power", role: "Mobility Partner", note: "Vivo Energy Kenya", edition: "II" },
+      { name: "Skyward Airlines", role: "Travel Partner", edition: "II" },
+      { name: "Taria Health", role: "Health Partner", edition: "II" },
+      { name: "Allso Beauty", role: "Beauty Partner", logo: "/logos/suhba-partners/allso-beauty.png", edition: "II" },
+      { name: "Lumiere Glow by Nimo", role: "Beauty Partner", edition: "II" },
+      { name: "Melvins Tea", role: "Refreshment Partner", edition: "II" },
     ],
-    gallery: [
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-01",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-02",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-03",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-04",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-05",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-06",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-07",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-08",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-09",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-10",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-11",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-12",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-13",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-14",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-15",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-16",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-17",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-18",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-19",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-20",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-21",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-22",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-23",
-      "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/shb-24",
-    ],
+    gallery: SUHBA_I_GALLERY,
     image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/suhba-01",
     accent: "#750006",
     logo: "/logos/suhba-series.png",
