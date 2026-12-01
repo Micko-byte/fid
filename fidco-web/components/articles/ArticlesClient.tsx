@@ -39,7 +39,6 @@ function ArticleCard({ a, i }: { a: PressArticle; i: number }) {
       <div className="pa-media" style={{ position: "relative", overflow: "hidden", borderRadius: "4px", aspectRatio: "16 / 10", background: "#e7ddcd" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={a.image} alt={a.title} loading="lazy" referrerPolicy="no-referrer" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-        <span className="pa-tint" style={{ position: "absolute", inset: 0, background: accentFor(a.campaignSlug), mixBlendMode: "multiply", opacity: 0, transition: "opacity 0.4s ease", pointerEvents: "none" }} />
         <span className="pa-read">
           Read at {a.source} <ArrowUpRight size={13} weight="bold" />
         </span>
@@ -190,25 +189,26 @@ export default function ArticlesClient() {
       <Footer />
 
       <style>{`
-        .pa-media img { transition: transform 0.8s cubic-bezier(0.16,1,0.3,1), filter 0.5s ease; filter: saturate(0.96); }
-        .pa-card:hover .pa-media img { transform: scale(1.06); filter: saturate(1.05); }
-        .pa-media { transition: box-shadow 0.45s ease; }
-        .pa-card:hover .pa-media { box-shadow: 0 28px 70px rgba(38,0,0,0.22); transform: translateY(-5px) rotate(-0.4deg); }
-        .pa-media { transition: box-shadow 0.45s ease, transform 0.55s cubic-bezier(0.16,1,0.3,1); }
-        .pa-card:hover .pa-tint { opacity: 0.28 !important; }
-        .pa-card h3 { transition: color 0.25s; }
-        .pa-card:hover h3 { color: #750006; }
+        /* One hover move: the photograph pushes in behind a frame that holds
+           still. It used to zoom, lift, rotate, tint and recolour the title at
+           once — five small tweaks competing, where one deliberate gesture
+           reads as more considered. */
+        .pa-media img { transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+        .pa-card:hover .pa-media img,
+        .pa-card:focus-visible .pa-media img { transform: scale(1.05); }
+        .pa-card:focus-visible { outline: 2px solid #750006; outline-offset: 6px; border-radius: 4px; }
+
+        /* The outlet is the credibility on a press page, so it is always on.
+           As a hover reveal it never appeared at all on touch, which is most
+           of this audience. */
         .pa-read {
           position: absolute; left: 0.9rem; bottom: 0.8rem; z-index: 2;
           display: inline-flex; align-items: center; gap: 0.4rem;
           font-family: var(--font-body); font-size: 0.62rem; font-weight: 800;
           letter-spacing: 0.14em; text-transform: uppercase; color: #f5f2ec;
-          background: rgba(13,5,5,0.62); border-radius: 999px; padding: 0.45rem 0.85rem;
+          background: rgba(13,5,5,0.55); border-radius: 999px; padding: 0.45rem 0.85rem;
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-          opacity: 0; transform: translateY(8px);
-          transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
         }
-        .pa-card:hover .pa-read { opacity: 1; transform: translateY(0); }
         @media (max-width: 980px) {
           .pa-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
           .pa-featured { grid-template-columns: 1fr !important; }
@@ -217,7 +217,7 @@ export default function ArticlesClient() {
           .pa-grid { grid-template-columns: 1fr !important; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .pa-media img, .pa-read { transition: none; }
+          .pa-media img { transition: none; }
         }
       `}</style>
     </main>
