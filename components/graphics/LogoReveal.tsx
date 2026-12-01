@@ -2,25 +2,77 @@
 
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import FidLogo from "@/components/ui/FidLogo";
+import FidLogoInline from "@/components/ui/FidLogoInline";
 
 /**
- * Reveals the FID & Co. logo artwork itself — the vector mark, not typeset
- * letters — by wiping it open left to right, the way the constellation fills
- * from Nairobi outward. Under reduced motion it fades up in place instead, so
- * the reveal survives without anything travelling across the screen.
+ * Sets the FID & Co. wordmark letter by letter: each glyph lifts from just
+ * below its baseline, slightly undersized, and settles into place left to
+ * right — the way type is set, rather than a panel sliding off the artwork.
  *
- * The reveal is a CSS transition whose end state is assigned from script,
- * rather than a keyframe animation. Both keyframes and requestAnimationFrame
- * are frozen in some embedded webviews, and an animation that never ticks
- * leaves the logo stuck at its invisible starting frame; an assigned end state
- * still lands in computed style, so the mark is always there to be painted.
+ * The logo is 13 paths, and three of them are counters punched out of the "&"
+ * and the "o". Those have to travel with the glyph they belong to or the holes
+ * drift loose, so paths are grouped at runtime by whether their boxes overlap
+ * horizontally, and each group moves as one letter.
+ *
+ * Reveals are CSS transitions with end states assigned from script, never
+ * keyframes: both keyframes and requestAnimationFrame are frozen in some
+ * embedded webviews, and an animation that never ticks would leave the mark
+ * stuck on its opening frame. A settle drops the transition once the reveal is
+ * due, so the finished wordmark always lands. Under reduced motion nothing
+ * travels — the mark simply fades up.
  */
+
+const VARIANTS = {
+  maroon: { color: "#750006", counter: "#F5F2EC" },
+  dark: { color: "#1C1C1C", counter: "#F5F2EC" },
+  light: { color: "#F5F2EC", counter: "#5D0010" },
+} as const;
+
+const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+/** Group paths into glyphs: a path joins the run it overlaps horizontally.
+ *  The artwork carries a few stray paths outside its own viewBox, which never
+ *  render — they are dropped here so they do not eat a step of the stagger. */
+function groupByGlyph(paths: SVGPathElement[]) {
+  const svg = paths[0]?.ownerSVGElement;
+  const vb = svg?.viewBox?.baseVal;
+  const minX = vb ? vb.x : -Infinity;
+  const maxX = vb ? vb.x + vb.width : Infinity;
+
+  const boxed = paths
+    .map((el) => {
+      let box: DOMRect | null = null;
+      try {
+        box = el.getBBox();
+      } catch {
+        box = null;
+      }
+      return box && box.width > 0 ? { el, x: box.x, right: box.x + box.width } : null;
+    })
+    .filter((v): v is { el: SVGPathElement; x: number; right: number } => v !== null)
+    .filter((v) => v.right > minX && v.x < maxX)
+    .sort((a, b) => a.x - b.x);
+
+  const groups: SVGPathElement[][] = [];
+  let currentRight = -Infinity;
+  for (const item of boxed) {
+    if (item.x > currentRight) {
+      groups.push([item.el]);
+      currentRight = item.right;
+    } else {
+      groups[groups.length - 1].push(item.el);
+      currentRight = Math.max(currentRight, item.right);
+    }
+  }
+  return groups;
+}
+
 export default function LogoReveal({
   variant = "maroon",
   trigger = "inView",
   delay = 0,
-  duration = 1.1,
+  duration = 0.9,
+  stagger = 0.075,
   style,
   className,
 }: {
@@ -29,23 +81,39 @@ export default function LogoReveal({
   /** seconds */
   delay?: number;
   duration?: number;
+  /** seconds between glyphs */
+  stagger?: number;
   style?: CSSProperties;
   className?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
+  const paths = useRef<SVGPathElement[]>([]);
+  const { color, counter } = VARIANTS[variant];
 
   useEffect(() => {
-    const el = inner.current;
-    if (!el) return;
+    const host = wrap.current;
+    const all = paths.current.filter(Boolean);
+    if (!host || !all.length) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = all[0].ownerSVGElement;
 
-    // start state
-    el.style.transition = "none";
+    const groups = reduced ? [] : groupByGlyph(all);
+
     if (reduced) {
-      el.style.opacity = "0";
+      if (svg) {
+        svg.style.transition = "none";
+        svg.style.opacity = "0";
+      }
     } else {
-      el.style.clipPath = "inset(0 100% 0 0)";
+      groups.forEach((g) =>
+        g.forEach((p) => {
+          p.style.transition = "none";
+          p.style.transformBox = "fill-box";
+          p.style.transformOrigin = "center bottom";
+          p.style.opacity = "0";
+          p.style.transform = "translateY(26%) scaleY(0.9)";
+        }),
+      );
     }
 
     let played = false;
@@ -53,23 +121,36 @@ export default function LogoReveal({
     const play = () => {
       if (played) return;
       played = true;
-      el.style.transition = reduced
-        ? `opacity ${duration}s ease-out ${delay}s`
-        : `clip-path ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`;
-      el.style.opacity = "1";
-      el.style.clipPath = "inset(0 0 0 0)";
-      // A transition interpolates against the document clock, which some
-      // webviews stop while the page is not being painted — leaving the mark
-      // pinned to its opening frame. Once the reveal is due, drop the
-      // transition so the finished state stands on its own.
-      settle = window.setTimeout(
-        () => {
-          el.style.transition = "none";
-          el.style.opacity = "1";
-          el.style.clipPath = "inset(0 0 0 0)";
-        },
-        (delay + duration) * 1000 + 400,
-      );
+
+      if (reduced) {
+        if (svg) {
+          svg.style.transition = `opacity ${duration}s ease-out ${delay}s`;
+          svg.style.opacity = "1";
+        }
+      } else {
+        groups.forEach((g, i) => {
+          const d = delay + i * stagger;
+          g.forEach((p) => {
+            p.style.transition =
+              `opacity ${duration * 0.7}s ${EASE} ${d}s, transform ${duration}s ${EASE} ${d}s`;
+            p.style.opacity = "1";
+            p.style.transform = "none";
+          });
+        });
+      }
+
+      const total = (delay + duration + groups.length * stagger) * 1000 + 400;
+      settle = window.setTimeout(() => {
+        if (svg) {
+          svg.style.transition = "none";
+          svg.style.opacity = "1";
+        }
+        all.forEach((p) => {
+          p.style.transition = "none";
+          p.style.opacity = "1";
+          p.style.transform = "none";
+        });
+      }, total);
     };
 
     if (trigger === "load") {
@@ -80,8 +161,7 @@ export default function LogoReveal({
       };
     }
 
-    const host = wrap.current;
-    if (!host || typeof IntersectionObserver === "undefined") {
+    if (typeof IntersectionObserver === "undefined") {
       play();
       return;
     }
@@ -95,21 +175,24 @@ export default function LogoReveal({
       { threshold: 0.15 },
     );
     io.observe(host);
-    // Backstop: if the observer never fires, reveal it anyway rather than
-    // leaving a hole where the logo should be.
+    // Backstop, so a dead observer can never leave a hole where the mark goes.
     const fallback = window.setTimeout(play, 2600);
     return () => {
       io.disconnect();
       window.clearTimeout(fallback);
       window.clearTimeout(settle);
     };
-  }, [trigger, delay, duration]);
+  }, [trigger, delay, duration, stagger]);
 
   return (
-    <div ref={wrap} className={className} style={{ overflow: "hidden", ...style }}>
-      <div ref={inner} style={{ willChange: "clip-path, opacity" }}>
-        <FidLogo variant={variant} style={{ width: "100%", height: "auto" }} />
-      </div>
+    <div ref={wrap} className={className} style={style}>
+      <FidLogoInline
+        color={color}
+        counter={counter}
+        pathRef={(el, i) => {
+          if (el) paths.current[i] = el;
+        }}
+      />
     </div>
   );
 }

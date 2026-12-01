@@ -89,12 +89,12 @@ export default function IntroLoader() {
         <ConstellationMark size={markSize} duration={MARK_MS} color="117,0,6" />
 
         {/* The logo artwork itself — the same mark that sits below the footer —
-            wiped open as the constellation finishes filling. */}
+            setting itself letter by letter as the constellation fills. */}
         <LogoReveal
           variant="maroon"
           trigger="load"
-          delay={0.8}
-          duration={1.0}
+          delay={0.6}
+          duration={0.9}
           style={{ width: `min(46vw, ${Math.round(markSize * 2.1)}px)` }}
         />
       </div>
