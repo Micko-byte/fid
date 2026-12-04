@@ -48,9 +48,13 @@ export interface OwnedPlatform {
 
 const CDN = "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/";
 
-/** Edition I — Mother's Day, May 2026. */
-const SUHBA_I_GALLERY = Array.from({ length: 24 }, (_, i) =>
-  `${CDN}shb-${String(i + 1).padStart(2, "0")}`,
+/** Edition I — Mother's Day, May 2026.
+ *  The upload held 24 frames but only 13 distinct ones: nine pairs were the
+ *  same shot twice over, so the wall kept showing the same group against the
+ *  same backdrop. Listed explicitly rather than generated, so a repeat cannot
+ *  creep back in. */
+const SUHBA_I_GALLERY = [1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 16, 18, 23].map(
+  (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
 export const platforms: OwnedPlatform[] = [
@@ -149,7 +153,7 @@ export const platforms: OwnedPlatform[] = [
       // Read off the branded activations in the Edition II set (FID/shb2-*).
       // Logo files are not in /public/logos yet, so these fall back to the
       // wordmark treatment until the artwork comes through.
-      { name: "Safaricom Emerald", role: "Connectivity Partner", edition: "II" },
+      { name: "Safaricom Emerald", role: "Connectivity Partner", logo: "/logos/suhba-partners/safaricom.png", edition: "II" },
       { name: "Takaful Insurance of Africa", role: "Insurance Partner", edition: "II" },
       { name: "SIB Najah", role: "Ethical Investing Partner", edition: "II" },
       { name: "Mansa X Shariah", role: "Investment Partner", edition: "II" },

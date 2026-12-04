@@ -74,7 +74,7 @@ export default function PartnersPage() {
             margin: "1.6rem 0 0",
           }}
         >
-          {total} brands and institutions have backed an FID &amp; Co. platform or sat behind one of
+          {total}{" "}brands and institutions have backed an FID &amp; Co. platform or sat behind one of
           our mandates. Sponsors of the Suhba Series, and the national and continental bodies whose
           communications we have carried.
         </p>
@@ -221,11 +221,9 @@ export default function PartnersPage() {
           max-width: 150px;
           width: auto;
           object-fit: contain;
-          /* The logo files are a mix of full-colour and mono artwork. Holding
-             them all at one weight keeps the wall reading as a single set
-             rather than a ransom note of competing brand palettes. */
-          filter: grayscale(1);
-          opacity: 0.78;
+          /* Full colour. Greyscale flattened the logos that sit on a solid
+             brand field — Safaricom's green became a grey box — and a partner
+             wall is the one place a sponsor expects their own colours. */
         }
         .pw-wordmark {
           font-family: var(--font-heading);

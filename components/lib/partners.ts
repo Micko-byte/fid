@@ -56,6 +56,12 @@ function suhbaGroups(): PartnerGroup[] {
   }));
 }
 
+/** Partners that are not case studies in projects.ts and so have no entry to
+ *  compose from. Kept here rather than invented into the project data. */
+const EXTRA_INSTITUTIONAL: PartnerEntry[] = [
+  { name: "Global Trust Summit", role: "Summit Partner", logo: "/logos/global-trust-summit.png" },
+];
+
 function institutionalGroup(): PartnerGroup {
   const entries = INSTITUTIONAL_SLUGS.map((slug): PartnerEntry | null => {
     const p = projects.find((pr) => pr.slug === slug);
@@ -70,7 +76,7 @@ function institutionalGroup(): PartnerGroup {
     blurb:
       "National observances, global summits and sporting moments where FID & Co. held the communications mandate.",
     href: "/work",
-    entries,
+    entries: [...entries, ...EXTRA_INSTITUTIONAL],
   };
 }
 
