@@ -1,17 +1,16 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
-import ConstellationMark from "@/components/graphics/ConstellationMark";
-import LogoReveal from "@/components/graphics/LogoReveal";
+import LogoMark from "@/components/graphics/LogoMark";
 
-const DURATION_MS = 2300;
+const DURATION_MS = 3250;
 const FADE_MS = 550;
-const MARK_MS = 1600;
 
 /**
- * First-load intro: the constellation assembles and lights up from Nairobi
- * while the logo artwork wipes open beside it. Runs once per full page load —
- * it is mounted in SiteChrome, which survives client-side route changes.
+ * First-load intro: the Africa lockup draws itself — coastline, silhouette,
+ * the network lighting out of Nairobi, then the name set letter by letter.
+ * Runs once per full page load; it is mounted in SiteChrome, which survives
+ * client-side route changes.
  *
  * Deliberately free of animation libraries. The exit is a CSS transition and
  * the unmount is on a timer, so a webview that never fires requestAnimationFrame
@@ -20,10 +19,8 @@ const MARK_MS = 1600;
 export default function IntroLoader() {
   const [mounted, setMounted] = useState(true);
   const [leaving, setLeaving] = useState(false);
-  const [markSize, setMarkSize] = useState(140);
 
   useEffect(() => {
-    setMarkSize(window.innerWidth < 640 ? 104 : 148);
     document.documentElement.dataset.intro = "playing";
 
     const done = () => {
@@ -77,27 +74,13 @@ export default function IntroLoader() {
         }}
       />
 
-      <div
-        style={{
-          position: "relative",
-          display: "flex",
-          alignItems: "center",
-          gap: "clamp(0.9rem, 3vw, 1.8rem)",
-          maxWidth: "100%",
-        }}
-      >
-        <ConstellationMark size={markSize} duration={MARK_MS} color="117,0,6" />
-
-        {/* The logo artwork itself — the same mark that sits below the footer —
-            setting itself letter by letter as the constellation fills. */}
-        <LogoReveal
-          variant="maroon"
-          trigger="load"
-          delay={0.6}
-          duration={0.9}
-          style={{ width: `min(46vw, ${Math.round(markSize * 2.1)}px)` }}
-        />
-      </div>
+      {/* The whole lockup draws itself: coastline, fill, the network out of
+          Nairobi, then the name. One drawing, not a mark beside a wordmark. */}
+      <LogoMark
+        trigger="load"
+        speed={0.92}
+        style={{ position: "relative", width: "min(86vw, 620px)" }}
+      />
 
       <div
         aria-hidden

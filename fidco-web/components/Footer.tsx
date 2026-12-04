@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { InstagramLogo, FacebookLogo, YoutubeLogo, LinkedinLogo, TiktokLogo, Phone, Globe } from "@phosphor-icons/react";
-import LogoReveal from "@/components/graphics/LogoReveal";
+import LogoMark from "@/components/graphics/LogoMark";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -83,16 +83,14 @@ export default function Footer() {
       {/* ── Big logo banner below the footer ── */}
       <div className="bg-brand-texture" style={{ position: "relative", zIndex: 2, width: "100%", padding: "clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,5vw,6rem)", display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem", overflow: "hidden" }}>
         <div aria-hidden className="brand-pattern-teal" style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.34 }} />
-        {/* Wipes open when it is scrolled to, matching the intro. */}
-        <LogoReveal
-          variant="maroon"
+        {/* Draws itself when it is scrolled to, matching the intro. The
+            lockup carries its own tagline, so the separate line that used to
+            sit under it would have said Insight / Strategy / Impact twice. */}
+        <LogoMark
           trigger="inView"
-          duration={1.15}
+          speed={1.05}
           style={{ position: "relative", zIndex: 1, width: "min(100%, clamp(420px, 70vw, 940px))" }}
         />
-        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.34em", textTransform: "uppercase", color: "#750006", fontWeight: 600 }}>
-          Insight · Strategy · Impact
-        </span>
         <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.04em", color: "rgba(28,28,28,0.72)", textAlign: "center", maxWidth: "42ch", lineHeight: 1.6 }}>
           FID &amp; Co. is owned &amp; managed by FID Public Relations Ltd.
         </span>

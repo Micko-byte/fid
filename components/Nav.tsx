@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BrandWordmark from "@/components/ui/BrandWordmark";
 import LineSidebar from "@/components/ui/LineSidebar";
+import LogoMark from "@/components/graphics/LogoMark";
 
 const navLinks = [
   { label: "About",     href: "/#about" },
@@ -102,16 +103,17 @@ export default function Nav() {
             className="nav-logo-link"
             style={{ display: "flex", alignItems: "center", gap: "0.85rem", textDecoration: "none" }}
           >
-            {/* The dotted Africa constellation stands in for the wordmark here.
-                Plain <img> rather than next/image: it is a fixed-size brand mark
-                in the header of every page, so there is nothing to optimise. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/nav-africa-maroon.png"
-              srcSet="/brand/nav-africa-maroon.png 2x, /brand/nav-africa-maroon@3x.png 3x"
-              alt="FID &amp; Co."
+            {/* The 2026 mark: the filled silhouette with the network inside it,
+                drawn from the same vectors as the intro and the footer so the
+                header is not a different Africa from the rest of the site. It
+                strikes itself in once per page load, quickly. */}
+            <LogoMark
+              parts="mark"
+              trigger="load"
+              speed={0.5}
               className="nav-logo"
-              style={{ height: "44px", width: "auto", display: "block" }}
+              title="FID &amp; Co."
+              style={{ width: "42px", flex: "0 0 auto" }}
             />
             <span
               className="nav-tagline"
@@ -304,7 +306,7 @@ export default function Nav() {
     padding-left: clamp(1rem, 4vw, 1.5rem) !important;
     padding-right: clamp(1rem, 4vw, 1.5rem) !important;
   }
-  .nav-logo { height: 36px !important; }
+  .nav-logo { width: 34px !important; }
   .nav-tagline { font-size: 0.52rem !important; letter-spacing: 0.12em !important; }
 }
       `}</style>
