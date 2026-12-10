@@ -1,112 +1,43 @@
 ﻿"use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { InstagramLogo } from "@phosphor-icons/react";
-import BounceCards from "@/components/ui/BounceCards";
-import { useIsMobile } from "@/components/mobile/useIsMobile";
+import IgCarousel from "@/components/platforms/IgCarousel";
 
 const HANDLE = "fidpr";
 const PROFILE = "https://instagram.com/fidpr/";
+const BIO = "Strategic communications, brand experience and cultural platforms. Nairobi.";
 
 /**
- * Live Instagram feed.
- * Set NEXT_PUBLIC_INSTAGRAM_FEED_URL to a Behold.so (or compatible) JSON feed
- * to render real posts. Falls back to a curated grid until configured.
+ * The @fidpr grid, laid out the same way the owned platforms lay theirs out —
+ * profile header over a dense square grid. It used to be a fan of five small
+ * cards, which showed less of the work than the Suhba page does and read as a
+ * different site. IgCarousel does the fetching, the carousel expansion and the
+ * breakpoints, so there is one Instagram panel on the site rather than two.
  *
  * Behold setup: behold.so -> connect @fidpr -> copy the JSON feed URL ->
  * add NEXT_PUBLIC_INSTAGRAM_FEED_URL=... to .env.local / Vercel env.
  */
 
-interface IGPost {
-  id: string;
-  permalink: string;
-  image: string;
-  caption?: string;
-  isVideo?: boolean;
-}
-
-// Fallback tiles (curated) — shown only until a live feed URL is configured
-const fallback: IGPost[] = [
-  { id: "f1", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/tribe-vibe" },
-  { id: "f2", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/lc-waikiki-influencer" },
-  { id: "f3", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/kansai-gor-mahia" },
-  { id: "f4", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/utamaduni-day" },
-  { id: "f5", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/africa-forum-displacement" },
-  { id: "f6", permalink: PROFILE, image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/cultural-festival" },
+// Shown until the live feed answers.
+const FALLBACK = [
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/tribe-vibe",
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/lc-waikiki-influencer",
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/kansai-gor-mahia",
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/utamaduni-day",
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/africa-forum-displacement",
+  "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/cultural-festival",
 ];
-
-/* Normalize various feed shapes (Behold v2, Graph API, generic) into IGPost */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function normalize(raw: any): IGPost[] {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const list: any[] = Array.isArray(raw) ? raw : raw?.posts ?? raw?.data ?? [];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const pickImage = (m: any) =>
-    m?.sizes?.medium?.mediaUrl ||
-    m?.sizes?.small?.mediaUrl ||
-    m?.mediaUrl ||
-    m?.media_url ||
-    m?.thumbnailUrl ||
-    m?.thumbnail_url ||
-    m?.image ||
-    "";
-
-  // Most posts are carousels — expand each album's children so the feed shows
-  // several images per post instead of just the cover.
-  const out: IGPost[] = [];
-  list.slice(0, 5).forEach((p, i) => {
-    const permalink = p.permalink ?? p.link ?? PROFILE;
-    const caption = p.caption ?? p.prunedCaption ?? "";
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const children: any[] = Array.isArray(p.children) ? p.children : [];
-    const media = children.length ? children : [p];
-    media.forEach((m, k) => {
-      const image = pickImage(m) || pickImage(p);
-      if (!image) return;
-      out.push({
-        id: `${p.id ?? i}-${k}`,
-        permalink,
-        image,
-        caption,
-        isVideo: (m.mediaType ?? m.media_type ?? "").toString().toUpperCase().includes("VIDEO"),
-      });
-    });
-  });
-  return out.slice(0, 12);
-}
-
 
 export default function InstagramFeed() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [posts, setPosts] = useState<IGPost[]>(fallback);
-  const [live, setLive] = useState(false);
-  const isMobile = useIsMobile();
 
-  useEffect(() => {
-    // Behold JSON feed for @fidpr (env var can override with a different feed)
-    // Use `||` (not `??`) so a blank Vercel env var also falls back to the live
-    // @fidpr Behold feed — an empty string would otherwise skip the fetch.
-    const url = process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL || "https://feeds.behold.so/yZp6UeHFmPs6YRRfXoGV";
-    if (!url) return;
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const norm = normalize(data);
-        if (active && norm.length) {
-          setPosts(norm);
-          setLive(true);
-        }
-      } catch {
-        /* keep fallback */
-      }
-    })();
-    return () => { active = false; };
-  }, []);
+  // Use `||` (not `??`) so a blank Vercel env var also falls back to the live
+  // @fidpr Behold feed — an empty string would otherwise skip the fetch.
+  const feedUrl =
+    process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL || "https://feeds.behold.so/yZp6UeHFmPs6YRRfXoGV";
 
   return (
     <section style={{ backgroundColor: "#f5f2ec", paddingTop: "clamp(5rem,10vw,9rem)", paddingBottom: "clamp(5rem,10vw,9rem)" }}>
@@ -120,7 +51,7 @@ export default function InstagramFeed() {
               style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem", fontFamily: "var(--font-body)", fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.28em", textTransform: "uppercase", color: "#750006" }}
             >
               <span style={{ width: "26px", height: "1px", background: "#750006", opacity: 0.6 }} />
-              {live ? "Live from Instagram" : "On the grid"}
+              On the grid
             </motion.span>
             <motion.h2
               initial={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
@@ -145,44 +76,19 @@ export default function InstagramFeed() {
           </a>
         </div>
 
-        {/* Bouncing card stack of latest posts — the fan effect uses fixed pixel
-            offsets that don't fit a phone width, so mobile gets a simple scroll row */}
-        {isMobile ? (
-          <div style={{ display: "flex", gap: "0.8rem", overflowX: "auto", paddingBottom: "0.5rem", scrollbarWidth: "none" }}>
-            {posts.slice(0, 5).map((p) => (
-              <a
-                key={p.id}
-                href={p.permalink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ flexShrink: 0, width: "128px", aspectRatio: "1 / 1", borderRadius: "14px", overflow: "hidden", border: "4px solid #fff", boxShadow: "0 8px 24px rgba(117,0,6,0.22)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-              </a>
-            ))}
-          </div>
-        ) : (
-          <a href={PROFILE} target="_blank" rel="noopener noreferrer" data-cursor="View" style={{ display: "flex", justifyContent: "center", textDecoration: "none" }}>
-            <BounceCards
-              images={posts.slice(0, 5).map((p) => p.image)}
-              containerWidth={560}
-              containerHeight={300}
-              animationDelay={0.4}
-              animationStagger={0.09}
-              easeType="elastic.out(1, 0.6)"
-              transformStyles={[
-                "rotate(7deg) translate(-200px)",
-                "rotate(-4deg) translate(-100px)",
-                "rotate(2deg)",
-                "rotate(-7deg) translate(100px)",
-                "rotate(5deg) translate(200px)",
-              ]}
-              enableHover
-              className="ig-bounce"
-            />
-          </a>
-        )}
+        <IgCarousel
+          href={PROFILE}
+          accent="#750006"
+          feedUrl={feedUrl}
+          photos={FALLBACK}
+          bio={BIO}
+          maxWidth="100%"
+        />
+        <style>{`
+          /* The home grid is the widest on the site, so it runs full width
+             rather than the 1080px the in-hero platform grids are capped at. */
+          .ig-grid { gap: clamp(0.6rem, 1.1vw, 1rem) !important; }
+        `}</style>
       </div>
     </section>
   );

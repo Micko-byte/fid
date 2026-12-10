@@ -12,6 +12,8 @@ export interface PlatformEdition {
   /** Campaign slug in components/lib/articles.ts, for the press count */
   pressSlug?: string;
   gallery?: string[];
+  /** Shown under the edition's photos where they need a word of context. */
+  galleryNote?: string;
 }
 
 export interface OwnedPlatform {
@@ -49,12 +51,22 @@ export interface OwnedPlatform {
 const CDN = "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/";
 
 /** Edition I — Mother's Day, May 2026.
- *  The upload held 24 frames but only 13 distinct ones: nine pairs were the
- *  same shot twice over, so the wall kept showing the same group against the
- *  same backdrop. Listed explicitly rather than generated, so a repeat cannot
+ *  The upload held 24 frames, almost all of them the step-and-repeat backdrop:
+ *  the same woman in orange appears in six of them and the same group of four
+ *  in another eight. These eight are the distinct moments — one frame per set
+ *  of people. Listed explicitly rather than generated, so a repeat cannot
  *  creep back in. */
-const SUHBA_I_GALLERY = [1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 16, 18, 23].map(
+const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
+);
+
+/** Edition II — Becoming Her, October 2026.
+ *  The only Edition II upload is the build-out: fifty frames of the room and
+ *  the partner activations shot before the doors opened, with no guests in
+ *  any of them. These eight are the distinct ones. Swap this for the guest
+ *  photography when it comes through. */
+const SUHBA_II_GALLERY = [2, 5, 9, 17, 26, 28, 37, 39].map(
+  (n) => `${CDN}shb2-${String(n).padStart(2, "0")}`,
 );
 
 export const platforms: OwnedPlatform[] = [
@@ -137,32 +149,35 @@ export const platforms: OwnedPlatform[] = [
         blurb:
           "Attendance doubled: over 300 women on what it means to be becoming her. Leadership, ambition and the distance between filling a room and changing it.",
         pressSlug: "suhba-series-ii",
+        gallery: SUHBA_II_GALLERY,
+        galleryNote:
+          "The room and the partner activations, photographed during the build-out on the morning of the event.",
       },
     ],
     partners: [
       // ── Edition I — Mother's Day, May 2026 ──
       { name: "ABSA La Riba", role: "Financial Partner", logo: "/logos/suhba-partners/absa.png", edition: "I" },
       { name: "Gulf Bank", role: "Banking Partner", logo: "/logos/suhba-partners/gulf-bank.png", edition: "I" },
-      { name: "Luton Hospital Foundation", role: "Wellness & Community Partner", edition: "I" },
+      { name: "Luton Hospital Foundation", role: "Wellness & Community Partner", logo: "/logos/suhba-partners/luton-hospital-foundation.svg", edition: "I" },
       { name: "Kingfisher Nest Hotel", role: "Hospitality Partner", logo: "/logos/suhba-partners/kingfisher-nest-hotel.png", edition: "I" },
       { name: "Goodlife Pharmacy", role: "Wellness Partner", logo: "/logos/suhba-partners/goodlife-pharmacy.png", edition: "I" },
       { name: "Allso Beauty", role: "Beauty Partner", logo: "/logos/suhba-partners/allso-beauty.png", edition: "I" },
       { name: "Dessert Galore", role: "Experience Partner", edition: "I" },
 
       // ── Edition II — Becoming Her, October 2026 ──
-      // Read off the branded activations in the Edition II set (FID/shb2-*).
-      // Logo files are not in /public/logos yet, so these fall back to the
-      // wordmark treatment until the artwork comes through.
+      // Read off the branded activations in the Edition II build-out set
+      // (FID/shb2-*). Where a partner has no logo here, no usable artwork was
+      // reachable and the name is set in the display face instead.
       { name: "Safaricom Emerald", role: "Connectivity Partner", logo: "/logos/suhba-partners/safaricom.png", edition: "II" },
-      { name: "Takaful Insurance of Africa", role: "Insurance Partner", edition: "II" },
-      { name: "SIB Najah", role: "Ethical Investing Partner", edition: "II" },
-      { name: "Mansa X Shariah", role: "Investment Partner", edition: "II" },
+      { name: "Takaful Insurance of Africa", role: "Insurance Partner", logo: "/logos/suhba-partners/takaful-insurance-africa.png", edition: "II" },
+      { name: "SIB Najah", role: "Ethical Investing Partner", logo: "/logos/suhba-partners/sib-najah.svg", edition: "II" },
+      { name: "Mansa X Shariah", role: "Investment Partner", note: "SIB Najah", edition: "II" },
       { name: "Shell V-Power", role: "Mobility Partner", note: "Vivo Energy Kenya", edition: "II" },
       { name: "Skyward Airlines", role: "Travel Partner", edition: "II" },
-      { name: "Taria Health", role: "Health Partner", edition: "II" },
+      { name: "Taria Health", role: "Health Partner", logo: "/logos/suhba-partners/taria-health.png", edition: "II" },
       { name: "Allso Beauty", role: "Beauty Partner", logo: "/logos/suhba-partners/allso-beauty.png", edition: "II" },
       { name: "Lumiere Glow by Nimo", role: "Beauty Partner", edition: "II" },
-      { name: "Melvins Tea", role: "Refreshment Partner", edition: "II" },
+      { name: "Melvins Tea", role: "Refreshment Partner", logo: "/logos/suhba-partners/melvins-tea.png", edition: "II" },
     ],
     gallery: SUHBA_I_GALLERY,
     image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/suhba-01",

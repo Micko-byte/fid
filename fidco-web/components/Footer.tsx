@@ -88,7 +88,7 @@ export default function Footer() {
             sit under it would have said Insight / Strategy / Impact twice. */}
         <LogoMark
           trigger="inView"
-          speed={1.05}
+          speed={0.85}
           style={{ position: "relative", zIndex: 1, width: "min(100%, clamp(420px, 70vw, 940px))" }}
         />
         <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.04em", color: "rgba(28,28,28,0.72)", textAlign: "center", maxWidth: "42ch", lineHeight: 1.6 }}>

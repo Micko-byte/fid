@@ -28,18 +28,61 @@ export interface PartnerGroup {
   entries: PartnerEntry[];
 }
 
-/** Mandates delivered with or for an institution. These are clients rather
- *  than sponsors, so the group is labelled as collaborations — calling them
- *  partners would overstate the relationship. */
-const INSTITUTIONAL_SLUGS = [
-  "national-minorities-day",
-  "utamaduni-day",
-  "africa-urban-forum-2026",
-  "africa-forum-on-displacements",
-  "bomas-of-kenya",
-  "wrc-safari-rally",
-  "gor-mahia-launch",
-  "gertrudes-foundation",
+/** The order the mandate groups run in, and the words used for each. Keyed on
+ *  the sector set in projects.ts, so a new project joins the right group from
+ *  the edit that added it and nothing here needs touching. A sector with no
+ *  logo-bearing project simply does not appear. */
+const SECTORS: {
+  /** One sector, or several where they read better as one wall. */
+  sector: string | string[];
+  id: string;
+  kicker: string;
+  title: string;
+  blurb: string;
+}[] = [
+  {
+    sector: "Government & Public Institutions",
+    id: "government",
+    kicker: "Government & Public Institutions",
+    title: "National mandates",
+    blurb: "State observances, ministries and public bodies whose communications we have carried.",
+  },
+  {
+    sector: "Social Impact & Multilateral Partnerships",
+    id: "multilateral",
+    kicker: "Multilateral & Social Impact",
+    title: "Continental convenings",
+    blurb: "Global summits and the agencies behind them.",
+  },
+  {
+    sector: "Sports, Tourism & Mass-Audience Platforms",
+    id: "sport",
+    kicker: "Sport & Mass Audience",
+    title: "Moments the country watched",
+    blurb: "Rally weekends, club launches and the platforms that carry a national audience.",
+  },
+  {
+    sector: "Healthcare & Medical Institutions",
+    id: "health",
+    kicker: "Healthcare",
+    title: "Health and care",
+    blurb: "Hospitals, foundations and the institutions that look after people.",
+  },
+  {
+    sector: [
+      "Finance, Investment & Advisory",
+      "Manufacturing & Corporate Brands",
+      "Retail & Fashion",
+      "Hospitality, Lifestyle & Destination Brands",
+      "Beauty, Wellness & Lifestyle",
+      "Culture, Entertainment & Experiential Platforms",
+    ],
+    id: "brands",
+    kicker: "Brands & Corporates",
+    title: "Brands we have built for",
+    blurb:
+      "Banks and funds, manufacturers, retail and fashion, hospitality, beauty and the cultural platforms around them.",
+  },
 ];
 
 function suhbaGroups(): PartnerGroup[] {
@@ -62,26 +105,22 @@ const EXTRA_INSTITUTIONAL: PartnerEntry[] = [
   { name: "Global Trust Summit", role: "Summit Partner", logo: "/logos/global-trust-summit.png" },
 ];
 
-function institutionalGroup(): PartnerGroup {
-  const entries = INSTITUTIONAL_SLUGS.map((slug): PartnerEntry | null => {
-    const p = projects.find((pr) => pr.slug === slug);
-    if (!p) return null;
-    return { name: p.client, role: p.sector, note: p.years, logo: p.logo };
-  }).filter((e): e is PartnerEntry => e !== null);
-
-  return {
-    id: "institutional",
-    kicker: "Institutions & Events",
-    title: "Mandates delivered alongside",
-    blurb:
-      "National observances, global summits and sporting moments where FID & Co. held the communications mandate.",
-    href: "/work",
-    entries: [...entries, ...EXTRA_INSTITUTIONAL],
-  };
+/** Every client whose logo we hold, grouped by the sector it sits in. A project
+ *  without logo artwork is left out — a mandate wall is a wall of marks, and a
+ *  name set in type beside fifteen logos reads as a gap rather than a partner. */
+function mandateGroups(): PartnerGroup[] {
+  return SECTORS.map((s) => {
+    const wanted = Array.isArray(s.sector) ? s.sector : [s.sector];
+    const entries = projects
+      .filter((p) => wanted.includes(p.sector) && p.logo)
+      .map((p): PartnerEntry => ({ name: p.client, role: p.sector, note: p.years, logo: p.logo }));
+    if (s.id === "multilateral") entries.push(...EXTRA_INSTITUTIONAL);
+    return { id: s.id, kicker: s.kicker, title: s.title, blurb: s.blurb, href: "/work", entries };
+  });
 }
 
 export function getPartnerGroups(): PartnerGroup[] {
-  return [...suhbaGroups(), institutionalGroup()].filter((g) => g.entries.length > 0);
+  return [...suhbaGroups(), ...mandateGroups()].filter((g) => g.entries.length > 0);
 }
 
 export function getPartnerCount(): number {

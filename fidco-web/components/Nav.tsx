@@ -96,43 +96,25 @@ export default function Nav() {
             height: "78px",                    
         }}
       >
-          {/* ── Constellation map + tagline ── */}
+          {/* ── Wordmark ── */}
           <Link
             href="/"
             aria-label="FID & Co. - Insight. Strategy. Impact. - home"
             className="nav-logo-link"
             style={{ display: "flex", alignItems: "center", gap: "0.85rem", textDecoration: "none" }}
           >
-            {/* The 2026 mark: the filled silhouette with the network inside it,
-                drawn from the same vectors as the intro and the footer so the
-                header is not a different Africa from the rest of the site. It
-                strikes itself in once per page load, quickly. */}
+            {/* The wordmark half of the 2026 lockup, drawn from the same
+                vectors as the intro and the footer. Sized off the 78px bar
+                rather than the available width, so AFRICA and the rule sit
+                inside the header instead of spilling onto the hero. */}
             <LogoMark
-              parts="mark"
+              parts="word"
               trigger="load"
               speed={0.5}
               className="nav-logo"
-              title="FID &amp; Co."
-              style={{ width: "42px", flex: "0 0 auto" }}
+              title="FID &amp; Co. Africa"
+              style={{ width: "clamp(118px, 12vw, 136px)", flex: "0 0 auto" }}
             />
-            <span
-              className="nav-tagline"
-              style={{
-                color: "#750006",
-                fontSize: "0.62rem",
-                fontWeight: 600,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                lineHeight: 1.5,
-                whiteSpace: "nowrap",
-              }}
-            >
-              Insight.
-              <br />
-              Strategy.
-              <br />
-              Impact.
-            </span>
           </Link>
 
           {/* ── Desktop links ── */}
@@ -306,8 +288,7 @@ export default function Nav() {
     padding-left: clamp(1rem, 4vw, 1.5rem) !important;
     padding-right: clamp(1rem, 4vw, 1.5rem) !important;
   }
-  .nav-logo { width: 34px !important; }
-  .nav-tagline { font-size: 0.52rem !important; letter-spacing: 0.12em !important; }
+  .nav-logo { width: 108px !important; }
 }
       `}</style>
     </>

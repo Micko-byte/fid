@@ -108,9 +108,13 @@ function PressCard({ a, ink, cardBg, cardBorder, index }: { a: PressArticle; ink
 export default function PressLinks({
   campaigns,
   tone = "light",
+  heading = "In the press",
 }: {
   campaigns: string[];
   tone?: "light" | "dark";
+  /** Set where more than one block of coverage sits on a page, so the
+   *  headings say which coverage is which. */
+  heading?: string;
 }) {
   const items = pressArticles.filter((a) => campaigns.includes(a.campaignSlug));
   if (!items.length) return null;
@@ -133,7 +137,7 @@ export default function PressLinks({
           transition={{ duration: 0.7, ease: EASE }}
           style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(1.5rem,2.6vw,2.2rem)", fontWeight: 800, letterSpacing: "-0.01em", color: ink, margin: 0 }}
         >
-          In the press
+          {heading}
         </motion.h2>
         <Link href="/articles" style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 700, color: "#750006", textDecoration: "none", borderBottom: "1px solid #750006", paddingBottom: "0.2rem" }}>
           All articles →

@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import LogoMark from "@/components/graphics/LogoMark";
 
-const DURATION_MS = 3250;
+// Long enough for the lockup to finish drawing and be read, and no longer —
+// the reveal was tightened, so holding the old 3.25s left it sitting finished.
+const DURATION_MS = 2800;
 const FADE_MS = 550;
 
 /**

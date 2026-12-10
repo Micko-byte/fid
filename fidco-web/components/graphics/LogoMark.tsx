@@ -64,7 +64,27 @@ function hopDepths(): number[] {
   return depth.map((d) => (d === -1 ? max : d));
 }
 
-export type LogoMarkParts = "full" | "mark";
+/** The wordmark's own box, measured off the glyph geometry so the nav can crop
+ *  to "FID & Co. / AFRICA" without a second set of numbers to keep in step.
+ *  The tagline is left out: in a 78px header the lockup has to be about 50px
+ *  tall, and at that size Insight / Strategy / Impact is a smudge rather than
+ *  a line anyone can read. It still sets in the intro and the footer. */
+function wordBox(): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const d of [...FID, ...AFRICA, RULE]) {
+    for (const m of d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)) {
+      const x = Number(m[1]), y = Number(m[2]);
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+  }
+  const pad = 6;
+  return [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2];
+}
+
+export type LogoMarkParts = "full" | "mark" | "word";
 
 export default function LogoMark({
   parts = "full",
@@ -75,7 +95,8 @@ export default function LogoMark({
   className,
   style,
 }: {
-  /** "mark" draws Africa alone, cropped to the map — for tight spots like the nav. */
+  /** "mark" draws Africa alone, cropped to the map; "word" draws the
+   *  FID & Co. / AFRICA lockup alone, cropped to the type — for the nav. */
   parts?: LogoMarkParts;
   trigger?: "load" | "inView";
   /** seconds before the first stroke */
@@ -91,9 +112,13 @@ export default function LogoMark({
   const maxDepth = useMemo(() => Math.max(...depths), [depths]);
 
   const markOnly = parts === "mark";
+  const wordOnly = parts === "word";
+  const WORD_BOX = useMemo(wordBox, []);
   const viewBox = markOnly
     ? `${MAP_BOX[0]} ${MAP_BOX[1]} ${MAP_BOX[2]} ${MAP_BOX[3]}`
-    : VIEWBOX;
+    : wordOnly
+      ? WORD_BOX.join(" ")
+      : VIEWBOX;
 
   useEffect(() => {
     const el = host.current;
@@ -149,17 +174,22 @@ export default function LogoMark({
     }
 
     // ── the score, in seconds ──
+    // The phases overlap rather than queue: the fill starts while the coast is
+    // still being struck and the network starts before the fill has settled,
+    // so the lockup reads as one move arriving instead of four waiting turns.
     const s = (v: number) => v * speed;
-    const COAST = s(1.0);
-    const FILL_AT = delay + s(0.62);
-    const NET_AT = delay + s(1.0);
-    const HOP = s(0.042);
-    const netEnd = NET_AT + maxDepth * HOP + s(0.45);
-    const FID_AT = Math.max(delay + s(1.65), netEnd - s(0.55));
-    const GLYPH = s(0.07);
-    const RULE_AT = FID_AT + FID.length * GLYPH + s(0.1);
-    const AFRICA_AT = RULE_AT + s(0.26);
-    const TAG_AT = AFRICA_AT + AFRICA.length * s(0.05) + s(0.2);
+    const COAST = s(0.82);
+    const FILL_AT = delay + s(0.44);
+    const NET_AT = delay + s(0.72);
+    const HOP = s(0.03);
+    const netEnd = NET_AT + maxDepth * HOP + s(0.38);
+    // On its own the wordmark has no coastline or network to wait for, so it
+    // sets straight away instead of holding for a map that is not there.
+    const FID_AT = wordOnly ? delay : Math.max(delay + s(1.1), netEnd - s(0.6));
+    const GLYPH = s(0.055);
+    const RULE_AT = FID_AT + FID.length * GLYPH + s(0.06);
+    const AFRICA_AT = RULE_AT + s(0.2);
+    const TAG_AT = AFRICA_AT + AFRICA.length * s(0.04) + s(0.16);
     const total = (TAG_AT + s(0.8)) * 1000 + 400;
 
     let played = false;
@@ -265,7 +295,7 @@ export default function LogoMark({
       window.clearTimeout(fallback);
       window.clearTimeout(settle);
     };
-  }, [trigger, delay, speed, markOnly, maxDepth, depths]);
+  }, [trigger, delay, speed, markOnly, wordOnly, maxDepth, depths]);
 
   return (
     <div ref={host} className={className} style={style}>
@@ -276,7 +306,7 @@ export default function LogoMark({
         style={{ width: "100%", height: "auto", display: "block", overflow: "visible" }}
       >
         {/* coastline, struck as one stroke */}
-        {LAND.map((d, i) => (
+        {!wordOnly && LAND.map((d, i) => (
           <path
             key={`c${i}`}
             className="lm-coast"
@@ -292,12 +322,12 @@ export default function LogoMark({
         ))}
 
         {/* the silhouette, arriving behind it */}
-        {LAND.map((d, i) => (
+        {!wordOnly && LAND.map((d, i) => (
           <path key={`f${i}`} className="lm-fill" d={d} fill={COLORS.maroon} />
         ))}
 
         {/* the network, lighting out of Nairobi */}
-        <g>
+        {!wordOnly && <g>
           {EDGES.map(([a, b], i) => (
             <line
               key={`e${i}`}
@@ -327,7 +357,7 @@ export default function LogoMark({
               style={{ transformBox: "fill-box", transformOrigin: "center" }}
             />
           ))}
-        </g>
+        </g>}
 
         {!markOnly && (
           <g>
@@ -361,7 +391,7 @@ export default function LogoMark({
                 style={{ transformBox: "fill-box", transformOrigin: "center bottom" }}
               />
             ))}
-            <path className="lm-tagline" d={TAGLINE} fill={COLORS.ink} fillRule="evenodd" />
+            {!wordOnly && <path className="lm-tagline" d={TAGLINE} fill={COLORS.ink} fillRule="evenodd" />}
           </g>
         )}
       </svg>

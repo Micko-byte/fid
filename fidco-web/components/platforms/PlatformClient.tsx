@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import Footer from "@/components/Footer";
 import PressLinks from "@/components/articles/PressLinks";
 import SplitText from "@/components/ui/SplitText";
-import type { OwnedPlatform } from "@/components/lib/platforms";
+import type { OwnedPlatform, PlatformEdition } from "@/components/lib/platforms";
 import IgCarousel from "@/components/platforms/IgCarousel";
 
 const HERO_FLOATING_SHAPES = [
@@ -69,6 +69,121 @@ function ArabesqueDivider({ accent }: { accent: string }) {
   );
 }
 
+/* ── One edition, told in full: what it was, who backed it, what it looked
+      like, and who wrote about it. Editions used to be two paragraphs with a
+      merged partner marquee and a single shared photo wall, which made the
+      second edition look like a footnote to the first. ── */
+function EditionBlock({
+  edition: ed,
+  partners,
+  accent,
+  platformName,
+  index,
+}: {
+  edition: PlatformEdition;
+  partners: NonNullable<OwnedPlatform["partners"]>;
+  accent: string;
+  platformName: string;
+  index: number;
+}) {
+  return (
+    <section
+      id={`edition-${ed.id.toLowerCase()}`}
+      style={{
+        borderTop: `1px solid ${accent}2e`,
+        paddingTop: "clamp(3rem,6vw,5rem)",
+        paddingBottom: "clamp(3rem,6vw,5rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1320px", margin: "0 auto", paddingLeft: "clamp(1.5rem,5vw,6rem)", paddingRight: "clamp(1.5rem,5vw,6rem)" }}>
+        {/* ── Masthead ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.5fr)", gap: "clamp(1.2rem,4vw,3.5rem)", alignItems: "start" }}
+          className="plat-page-grid"
+        >
+          <div>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", fontFamily: "var(--font-body)", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.24em", textTransform: "uppercase", color: accent }}>
+              <GeometricStar size={13} color={accent} opacity={0.7} />
+              {ed.label}
+            </span>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(2.1rem,5vw,3.6rem)", lineHeight: 1.02, letterSpacing: "-0.025em", color: "#1c1c1c", margin: "0.7rem 0 0" }}>
+              {ed.title}
+            </h2>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(28,28,28,0.5)", margin: "0.8rem 0 0" }}>
+              {ed.held}
+              {ed.venue ? ` · ${ed.venue}` : ""}
+            </p>
+          </div>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "clamp(1rem,1.35vw,1.15rem)", lineHeight: 1.75, color: "#1c1c1c", margin: 0, maxWidth: "60ch" }}>
+            {ed.blurb}
+          </p>
+        </motion.div>
+
+        {/* ── Who backed it ── */}
+        {partners.length > 0 && (
+          <div style={{ marginTop: "clamp(2.2rem,5vw,3.4rem)" }}>
+            <h3 className="ed-subhead" style={{ color: accent }}>Partners · {ed.label}</h3>
+            <ul className="ed-partners">
+              {partners.map((pt) => (
+                <li key={pt.name} className="ed-partner">
+                  <div className="ed-partner-mark">
+                    {pt.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={pt.logo} alt={`${pt.name} logo`} loading="lazy" />
+                    ) : (
+                      <span className="ed-partner-word" style={{ color: accent }}>{pt.name}</span>
+                    )}
+                  </div>
+                  <span className="ed-partner-role">{pt.note ? `${pt.role} · ${pt.note}` : pt.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* ── What it looked like ── */}
+        {ed.gallery && ed.gallery.length > 0 && (
+          <div style={{ marginTop: "clamp(2.2rem,5vw,3.4rem)" }}>
+            <h3 className="ed-subhead" style={{ color: accent }}>Photos · {ed.label}</h3>
+            <div className="ed-gallery">
+              {ed.gallery.map((src, i) => (
+                <motion.figure
+                  key={src}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-8% 0px" }}
+                  transition={{ duration: 0.7, delay: Math.min(i, 4) * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ margin: 0, borderRadius: "14px", overflow: "hidden", background: "#e8e0d8", position: "relative", aspectRatio: "4 / 3" }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src}
+                    alt={`${platformName} — ${ed.label}, ${ed.title}, image ${i + 1}`}
+                    loading={index === 0 && i < 3 ? "eager" : "lazy"}
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                </motion.figure>
+              ))}
+            </div>
+            {ed.galleryNote && (
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "0.78rem", lineHeight: 1.6, color: "rgba(28,28,28,0.5)", margin: "0.9rem 0 0", maxWidth: "60ch" }}>
+                {ed.galleryNote}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* ── Who wrote about it ── */}
+        {ed.pressSlug && <PressLinks campaigns={[ed.pressSlug]} heading={`${ed.label} in the press`} />}
+      </div>
+    </section>
+  );
+}
+
 export default function PlatformClient({ platform: p }: { platform: OwnedPlatform }) {
   const heroRef = useRef<HTMLDivElement>(null);
   const inView = useInView(heroRef, { once: true });
@@ -77,6 +192,7 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
   const highlightsInView = useInView(highlightsRef, { once: true, margin: "-10%" });
   const partnershipsInView = useInView(partnershipsRef, { once: true, margin: "-10%" });
   const isSuhba = p.slug === "suhba-series";
+  const hasEditions = Boolean(p.editions && p.editions.length > 1);
 
   return (
     <>
@@ -214,51 +330,34 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
           </div>
         </section>
 
-        {/* ── Editions — only where a platform has run more than once ── */}
-        {p.editions && p.editions.length > 1 && (
-          <section style={{ paddingTop: "clamp(1rem,2vw,1.5rem)", paddingBottom: "clamp(2.5rem,5vw,4rem)" }}>
-            <div style={{ maxWidth: "1320px", margin: "0 auto", paddingLeft: "clamp(1.5rem,5vw,6rem)", paddingRight: "clamp(1.5rem,5vw,6rem)" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem", fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.28em", textTransform: "uppercase", color: p.accent }}>
-                <span aria-hidden style={{ width: "26px", height: "1px", background: p.accent, opacity: 0.7 }} />
-                Editions
-              </span>
-
-              <div className="plat-editions">
-                {p.editions.map((ed, i) => (
-                  <motion.article
-                    key={ed.id}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10%" }}
-                    transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ borderTop: `1px solid ${p.accent}33`, paddingTop: "1.3rem" }}
-                  >
-                    <span style={{ fontFamily: "var(--font-body)", fontSize: "0.64rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: p.accent }}>
-                      {ed.label} · {ed.held}
-                    </span>
-                    <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.5rem,2.6vw,2.1rem)", letterSpacing: "-0.02em", color: "#1c1c1c", margin: "0.5rem 0 0" }}>
-                      {ed.title}
-                    </h3>
-                    <p style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.7, color: "rgba(28,28,28,0.68)", margin: "0.7rem 0 0", maxWidth: "46ch" }}>
-                      {ed.blurb}
-                    </p>
-                  </motion.article>
-                ))}
-              </div>
+        {/* ── Editions, each told in full ── */}
+        {hasEditions && (
+          <>
+            {isSuhba && <ArabesqueDivider accent={p.accent} />}
+            {p.editions!.map((ed, i) => (
+              <EditionBlock
+                key={ed.id}
+                edition={ed}
+                partners={(p.partners ?? []).filter((pt) => pt.edition === ed.id)}
+                accent={p.accent}
+                platformName={p.name}
+                index={i}
+              />
+            ))}
+            <div style={{ maxWidth: "1320px", margin: "0 auto", paddingLeft: "clamp(1.5rem,5vw,6rem)", paddingRight: "clamp(1.5rem,5vw,6rem)", paddingBottom: "clamp(3rem,6vw,5rem)" }}>
+              <Link
+                href="/partners"
+                style={{ display: "inline-block", fontFamily: "var(--font-body)", fontSize: "0.68rem", fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: p.accent, textDecoration: "none", borderBottom: `1px solid ${p.accent}66`, paddingBottom: "2px" }}
+              >
+                Every partner we work with
+              </Link>
             </div>
-            <style>{`
-              .plat-editions {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                gap: clamp(1.5rem, 3.5vw, 3rem);
-                margin-top: clamp(1.4rem, 3vw, 2.2rem);
-              }
-            `}</style>
-          </section>
+          </>
         )}
 
-        {/* ── Featured partners — section 2 for Suhba (client brief) ── */}
-        {p.partners && p.partners.length > 0 && (
+        {/* ── Featured partners — one merged wall, for platforms that do not
+               run in editions. Where they do, each edition carries its own. ── */}
+        {!hasEditions && p.partners && p.partners.length > 0 && (
           <>
             {isSuhba && <ArabesqueDivider accent={p.accent} />}
             <section
@@ -428,8 +527,8 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
           </div>
         </section>
 
-        {/* ── Photo gallery (if platform has images) ── */}
-        {p.gallery && p.gallery.length > 0 && (
+        {/* ── Photo gallery — again, only where the editions do not own it ── */}
+        {!hasEditions && p.gallery && p.gallery.length > 0 && (
           <section style={{ paddingBottom: "clamp(3rem,6vw,5rem)" }}>
             <div style={{ maxWidth: "1320px", margin: "0 auto", paddingLeft: "clamp(1.5rem,5vw,6rem)", paddingRight: "clamp(1.5rem,5vw,6rem)" }}>
               <div style={{
@@ -575,13 +674,95 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
           </div>
         </section>
       </main>
-      {p.slug === "suhba-series" ? <PressLinks campaigns={["suhba-series", "suhba-series-ii"]} /> : null}
+      {/* Each edition carries its own coverage now, so a combined block at the
+          foot of the page would print every card a second time. */}
+      {isSuhba && !hasEditions ? <PressLinks campaigns={["suhba-series", "suhba-series-ii"]} /> : null}
 
       <Footer />
 
       <style>{`
         @media (max-width: 768px) {
           .plat-page-grid { grid-template-columns: 1fr !important; }
+        }
+
+        .ed-subhead {
+          font-family: var(--font-body);
+          font-size: 0.66rem;
+          font-weight: 800;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          margin: 0 0 1.1rem;
+        }
+
+        /* Partners sit in a plain grid rather than the scrolling marquee: an
+           edition wall is read, not watched, and a logo that slides past is a
+           logo a sponsor cannot point at. */
+        .ed-partners {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+          /* Dividers are drawn on the cells, not as a coloured gap: a partial
+             last row would otherwise leave the gap colour showing as an empty
+             pink block where the next logo would have gone. */
+          background: #faf7f1;
+          border: 1px solid rgba(117,0,6,0.13);
+        }
+        .ed-partner {
+          border-right: 1px solid rgba(117,0,6,0.13);
+          border-bottom: 1px solid rgba(117,0,6,0.13);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.65rem;
+          padding: clamp(1.1rem,2.4vw,1.7rem) 0.9rem;
+          text-align: center;
+          min-height: 136px;
+        }
+        .ed-partner-mark {
+          height: 50px;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .ed-partner-mark img {
+          max-height: 100%;
+          max-width: 140px;
+          width: auto;
+          object-fit: contain;
+        }
+        .ed-partner-word {
+          font-family: var(--font-heading);
+          font-weight: 600;
+          font-size: 0.98rem;
+          line-height: 1.25;
+          letter-spacing: -0.01em;
+          opacity: 0.9;
+        }
+        .ed-partner-role {
+          font-family: var(--font-body);
+          font-size: 0.58rem;
+          font-weight: 700;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          color: rgba(28,28,28,0.45);
+          line-height: 1.5;
+        }
+
+        .ed-gallery {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: clamp(0.6rem,1.2vw,1rem);
+        }
+        @media (max-width: 900px) { .ed-gallery { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 520px) {
+          .ed-gallery { grid-template-columns: 1fr; }
+          .ed-partners { grid-template-columns: repeat(2, 1fr); }
+          .ed-partner { min-height: 118px; padding: 1rem 0.6rem; }
+          .ed-partner-mark { height: 40px; }
         }
       `}</style>
     </>

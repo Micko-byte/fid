@@ -58,10 +58,10 @@ export default function PartnersPage() {
             letterSpacing: "-0.025em",
             color: "#1c1c1c",
             margin: "1rem 0 0",
-            maxWidth: "16ch",
+            maxWidth: "20ch",
           }}
         >
-          The brands in the room
+          Trusted by institutions, governments &amp; brands across Africa
         </h1>
 
         <p

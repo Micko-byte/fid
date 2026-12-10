@@ -19,6 +19,7 @@ export default function IgCarousel({
   accent,
   feedUrl,
   bio,
+  maxWidth = "1080px",
 }: {
   photos?: string[];
   href: string;
@@ -26,6 +27,8 @@ export default function IgCarousel({
   feedUrl?: string;
   /** Short line under the handle, e.g. the platform's tagline. */
   bio?: string;
+  /** Platform grids sit inside a hero column; the home grid runs wider. */
+  maxWidth?: string;
 }) {
   const [tiles, setTiles] = useState<IgTile[]>((photos ?? []).map((src) => ({ src })));
   const [broken, setBroken] = useState<Record<string, true>>({});
@@ -79,7 +82,7 @@ export default function IgCarousel({
   if (!visible.length) return null;
 
   return (
-    <div style={{ width: "100%", maxWidth: "1080px" }}>
+    <div style={{ width: "100%", maxWidth }}>
       {/* profile header */}
       <a
         href={href}
