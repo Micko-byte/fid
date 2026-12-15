@@ -12,6 +12,7 @@ const navLinks = [
   { label: "About",     href: "/#about" },
   { label: "Expertise", href: "/#services" },
   { label: "Work",      href: "/#work" },
+  { label: "Partners",  href: "/partners" },
   { label: "Events",    href: "/events" },
   { label: "Insights",  href: "/#insights" },
   { label: "Contact",   href: "/#contact" },
@@ -262,6 +263,12 @@ export default function Nav() {
 
       <style>{`
         @media (min-width: 901px) { .nav-burger-btn { display: none !important; } }
+        /* Seven links plus Book us need more room than six did. Between the
+           mobile breakpoint and 1100px the row ran past the bar, so the
+           spacing tightens there rather than the bar growing. */
+        @media (min-width: 901px) and (max-width: 1100px) {
+          .nav-links-desktop { gap: 1.35rem !important; }
+        }
        @media (max-width: 900px) {
   .nav-links-desktop { display: none !important; }
   .brand-nav-container {
