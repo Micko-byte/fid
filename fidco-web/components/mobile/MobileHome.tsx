@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Megaphone, Newspaper, ShareNetwork, ChartLineUp, Confetti,
@@ -13,6 +12,7 @@ import BrandHero from "@/components/sections/BrandHero";
 import WorkSectorEditorial from "@/components/work/WorkSectorEditorial";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import Contact from "@/components/sections/Contact";
+import IgCarousel from "@/components/platforms/IgCarousel";
 import {
   MobileSectionHead,
   MobileEyebrow,
@@ -35,6 +35,11 @@ const SERVICES = [
   { label: "Digital Strategy\n& Social", slug: "digital-strategy", dots: ["#d9ab88", "#750006", "#d98038"], Icon: ChartLineUp, photo: STOCK.strategy?.[0]?.src },
   { label: "Experiential\nMarketing", slug: "experiential-marketing", dots: ["#750006", "#f5f2ec", "#d98038", "#d9ab88"], Icon: Confetti, photo: STOCK.experiential?.[0]?.src },
 ];
+
+// Use `||` (not `??`) so a blank Vercel env var also falls back to the live
+// @fidpr Behold feed — an empty string would otherwise skip the fetch.
+const IG_FEED_URL =
+  process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL || "https://feeds.behold.so/yZp6UeHFmPs6YRRfXoGV";
 
 const IG_POSTS = [
   "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/tribe-vibe",
@@ -71,36 +76,6 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 export default function MobileHome() {
-  // Live Instagram images from the Behold feed; falls back to curated tiles.
-  const [igPosts, setIgPosts] = useState<string[]>(IG_POSTS);
-  useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL || "https://feeds.behold.so/yZp6UeHFmPs6YRRfXoGV";
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const list: any[] = Array.isArray(data) ? data : data?.posts ?? [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const pick = (m: any) => m?.sizes?.medium?.mediaUrl || m?.mediaUrl || m?.thumbnailUrl || "";
-        // Expand carousel albums so each post contributes several images.
-        const srcs = list
-          .slice(0, 5)
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .flatMap((p: any) => (Array.isArray(p.children) && p.children.length ? p.children : [p]))
-          .map(pick)
-          .filter(Boolean)
-          .slice(0, 9);
-        if (active && srcs.length) setIgPosts(srcs);
-      } catch {
-        /* keep fallback */
-      }
-    })();
-    return () => { active = false; };
-  }, []);
-
   return (
     <div style={{ overflowX: "hidden" }}>
       {/* ── HERO ── */}
@@ -317,19 +292,18 @@ export default function MobileHome() {
       {/* ── INSTAGRAM ── */}
       <section className="section-light" style={{ color: "#1c1c1c", padding: `${PY} ${PX}` }}>
         <MobileSectionHead title="Follow the work in motion" href="https://instagram.com/fidpr/" label="@fidpr" tone="light" />
+        {/* The same grid the desktop home and the platform pages use, rather
+            than a row of 108px thumbnails you had to swipe sideways to see. */}
         <FadeUp delay={0.06}>
-          <div style={{ display: "flex", gap: "0.7rem", overflowX: "auto", paddingBottom: "0.4rem", marginTop: "1.6rem" }}>
-            {igPosts.map((src) => (
-              <a
-                key={src}
-                href="https://instagram.com/fidpr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ flexShrink: 0, width: "108px", aspectRatio: "1 / 1", borderRadius: "12px", overflow: "hidden", border: "3px solid #fff", boxShadow: "0 6px 18px rgba(117,0,6,0.2)" }}
-              >
-                <img src={src} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-              </a>
-            ))}
+          <div style={{ marginTop: "1.6rem" }}>
+            <IgCarousel
+              href="https://instagram.com/fidpr/"
+              accent="#750006"
+              feedUrl={IG_FEED_URL}
+              photos={IG_POSTS}
+              bio="Strategic communications, brand experience and cultural platforms. Nairobi."
+              maxWidth="100%"
+            />
           </div>
         </FadeUp>
       </section>

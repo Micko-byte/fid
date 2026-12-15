@@ -129,6 +129,11 @@ export default function LogoMark({
     // preference about the web. ?motion=on plays the full reveal anyway, so
     // the sequence can be reviewed on a machine that has it switched off.
     const forced = window.location.search.includes("motion=on");
+    // globals.css crushes every transition to nothing under reduced motion.
+    // Bypassing only the check below would leave the delays running against
+    // tweens of zero length, which is a pause followed by a pop rather than
+    // a reveal — so the stylesheet has to be told as well.
+    if (forced) document.documentElement.classList.add("fid-force-motion");
     const reduced =
       !forced && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const svg = el.querySelector("svg");

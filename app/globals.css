@@ -479,9 +479,13 @@ body { font-weight: 500; color: #1c1c1c; }
 /* Reduced motion: calm one-shot transitions but keep the brand's continuous
    decorative loops (logo marquee, expertise dials, footer wordmark) alive. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  /* Scoped so ?motion=on can genuinely override it. Without the :not(), the
+     override only bypassed the JavaScript check: the staggered delays still
+     ran but every tween was crushed to nothing, so the logo sat invisible for
+     a second and a half and then snapped to finished in a single frame. */
+  html:not(.fid-force-motion) *,
+  html:not(.fid-force-motion) *::before,
+  html:not(.fid-force-motion) *::after {
     transition-duration: 0.01ms !important;
   }
 }
