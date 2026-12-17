@@ -105,7 +105,7 @@ export default function IntroLoader() {
         @keyframes fidIntroBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         /* No travelling bar under reduced motion — it just rests at full width. */
         @media (prefers-reduced-motion: reduce) {
-          .fid-intro__bar { animation: none; transform: scaleX(1); opacity: 0.5; }
+          html:not(.fid-force-motion) .fid-intro__bar{ animation: none; transform: scaleX(1); opacity: 0.5; }
         }
       `}</style>
     </div>

@@ -504,7 +504,7 @@ export default function WorkSectorsScroll() {
           }
         }
         @media (prefers-reduced-motion: reduce) {
-          .wss-bg img {
+          html:not(.fid-force-motion) .wss-bg img{
             transition: none;
           }
         }

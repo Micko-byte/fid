@@ -48,6 +48,40 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* Play the site's motion whatever the operating system says.
+         *
+         *  Windows reports prefers-reduced-motion whenever "Show animations in
+         *  Windows" is off, which most people switch off for the desktop
+         *  without meaning anything by it about the web — so the reveals were
+         *  being suppressed for visitors who never asked for that.
+         *
+         *  This runs before paint, so nothing flashes: it marks the document
+         *  (the CSS blocks are scoped to the absence of that class) and makes
+         *  matchMedia answer "no preference", which is what framer-motion's
+         *  useReducedMotion and the hand-rolled checks both read.
+         *
+         *  ?motion=off restores the operating system's answer. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{
+if(location.search.indexOf('motion=off')>-1)return;
+document.documentElement.classList.add('fid-force-motion');
+var mm=window.matchMedia.bind(window);
+window.matchMedia=function(q){
+  if(typeof q==='string'&&q.indexOf('prefers-reduced-motion')>-1){
+    var want=q.indexOf('no-preference')>-1;
+    return {media:q,matches:want,onchange:null,
+      addEventListener:function(){},removeEventListener:function(){},
+      addListener:function(){},removeListener:function(){},
+      dispatchEvent:function(){return false;}};
+  }
+  return mm(q);
+};
+}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <LenisProvider>
           <SiteChrome>{children}</SiteChrome>

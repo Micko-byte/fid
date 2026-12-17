@@ -211,7 +211,7 @@ export default function LineSidebar({
           opacity: calc(0.5 + var(--effect,0) * 0.5);
         }
         @media (prefers-reduced-motion: reduce) {
-          .ls-marker, .ls-label { transition: none; }
+          html:not(.fid-force-motion) .ls-marker, html:not(.fid-force-motion) .ls-label{ transition: none; }
         }
       `}</style>
     </nav>

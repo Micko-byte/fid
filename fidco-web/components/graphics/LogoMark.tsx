@@ -124,18 +124,10 @@ export default function LogoMark({
     const el = host.current;
     if (!el) return;
 
-    // Windows reports prefers-reduced-motion whenever "Show animations in
-    // Windows" is off, which is a display setting rather than a stated
-    // preference about the web. ?motion=on plays the full reveal anyway, so
-    // the sequence can be reviewed on a machine that has it switched off.
-    const forced = window.location.search.includes("motion=on");
-    // globals.css crushes every transition to nothing under reduced motion.
-    // Bypassing only the check below would leave the delays running against
-    // tweens of zero length, which is a pause followed by a pop rather than
-    // a reveal — so the stylesheet has to be told as well.
-    if (forced) document.documentElement.classList.add("fid-force-motion");
-    const reduced =
-      !forced && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The shim in app/layout.tsx answers this "no preference" unless the page
+    // was opened with ?motion=off, so the reveal plays whatever the operating
+    // system says. This still reads the query so ?motion=off reaches here too.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const svg = el.querySelector("svg");
     if (!svg) return;
 

@@ -328,7 +328,7 @@ export default function Platforms() {
           .ip-logo-cta { opacity: 1; transform: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .ip-img, .ip-card, .ip-logo, .ip-logo-cta, .ip-media { transition: none !important; }
+          html:not(.fid-force-motion) .ip-img, html:not(.fid-force-motion) .ip-card, html:not(.fid-force-motion) .ip-logo, html:not(.fid-force-motion) .ip-logo-cta, html:not(.fid-force-motion) .ip-media{ transition: none !important; }
         }
       `}</style>
     </section>

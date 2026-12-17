@@ -264,7 +264,7 @@ export default function WorkExpandGallery() {
           to { transform: translateY(6px); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .work-drift { animation: none; }
+          html:not(.fid-force-motion) .work-drift{ animation: none; }
         }
       `}</style>
     </section>

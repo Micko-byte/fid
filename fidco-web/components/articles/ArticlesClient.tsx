@@ -217,7 +217,7 @@ export default function ArticlesClient() {
           .pa-grid { grid-template-columns: 1fr !important; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .pa-media img { transition: none; }
+          html:not(.fid-force-motion) .pa-media img{ transition: none; }
         }
       `}</style>
     </main>

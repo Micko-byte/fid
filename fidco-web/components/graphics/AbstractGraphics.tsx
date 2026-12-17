@@ -35,7 +35,7 @@ function Keyframes() {
       @keyframes fid-pulse-strong { 0%,100% { opacity: 0.15; } 50% { opacity: 0.55; } }
       @keyframes fid-dash { to { stroke-dashoffset: -240; } }
       @media (prefers-reduced-motion: reduce) {
-        .fid-anim { animation: none !important; }
+        html:not(.fid-force-motion) .fid-anim{ animation: none !important; }
       }
     `}</style>
   );

@@ -147,7 +147,7 @@ export default function WhoWeAreBackdrop({
           45% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .fid-who-backdrop * {
+          html:not(.fid-force-motion) .fid-who-backdrop *{
             animation: none !important;
           }
         }

@@ -149,7 +149,7 @@ export default function PartnerWall({
           .pwall-word { font-size: 0.84rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .pwall-cell, .pwall-mark img { transition: none; }
+          html:not(.fid-force-motion) .pwall-cell, html:not(.fid-force-motion) .pwall-mark img{ transition: none; }
         }
       `}</style>
     </>

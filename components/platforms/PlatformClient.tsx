@@ -502,7 +502,7 @@ export default function PlatformClient({ platform: p }: { platform: OwnedPlatfor
                 to { transform: translateX(-50%); }
               }
               @media (prefers-reduced-motion: reduce) {
-                .suhba-mq-track { animation: none; flex-wrap: wrap; justify-content: center; }
+                html:not(.fid-force-motion) .suhba-mq-track{ animation: none; flex-wrap: wrap; justify-content: center; }
               }
             `}</style>
           </>
