@@ -123,6 +123,47 @@ export function getPartnerGroups(): PartnerGroup[] {
   return [...suhbaGroups(), ...mandateGroups()].filter((g) => g.entries.length > 0);
 }
 
+/**
+ * Every partner on the books as one flat wall — Suhba sponsors and client
+ * mandates together, deduped by name, with nothing held back for want of a
+ * logo. This is what /partners renders: one list, not seven sections.
+ *
+ * Marks lead and wordmarks follow. Interleaving them scatters gaps of type
+ * through the grid; grouping them keeps the wall reading as a wall and puts
+ * the names that still need artwork in one place where they are easy to spot.
+ */
+export function getAllPartners(): PartnerEntry[] {
+  const suhba = platforms.find((p) => p.slug === "suhba-series");
+  const all: PartnerEntry[] = [
+    ...(suhba?.partners ?? []).map((pt) => ({
+      name: pt.name,
+      role: pt.role,
+      note: pt.note,
+      logo: pt.logo,
+    })),
+    ...projects.map((p) => ({
+      name: p.client,
+      role: p.sector,
+      note: p.years,
+      logo: p.logo,
+    })),
+    ...EXTRA_INSTITUTIONAL,
+  ];
+
+  // A name can appear as both a Suhba sponsor and a client mandate (Allso
+  // Beauty is both). Keep the first mention, but let a later one supply the
+  // logo if the first had none.
+  const byName = new Map<string, PartnerEntry>();
+  for (const e of all) {
+    const prev = byName.get(e.name);
+    if (!prev) byName.set(e.name, { ...e });
+    else if (!prev.logo && e.logo) prev.logo = e.logo;
+  }
+
+  const entries = [...byName.values()];
+  return [...entries.filter((e) => e.logo), ...entries.filter((e) => !e.logo)];
+}
+
 export function getPartnerCount(): number {
   const seen = new Set(getPartnerGroups().flatMap((g) => g.entries.map((e) => e.name)));
   return seen.size;
