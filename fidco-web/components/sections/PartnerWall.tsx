@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PartnerEntry } from "@/components/lib/partners";
+import { LIGHT_INK_LOGOS } from "@/components/lib/logo-polarity";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -43,7 +44,13 @@ export default function PartnerWall({
                 delay: (row + col) * 0.045,
               }}
             >
-              <div className="pwall-mark">
+              <div
+                className={
+                  e.logo && LIGHT_INK_LOGOS.has(e.logo)
+                    ? "pwall-mark pwall-mark-dark"
+                    : "pwall-mark"
+                }
+              >
                 {e.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={e.logo} alt={`${e.name} logo`} loading="lazy" />
@@ -100,6 +107,20 @@ export default function PartnerWall({
           object-fit: contain;
           transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
         }
+        /* White-ink logos are drawn for dark backgrounds and disappear on the
+           cream. They get the chip they were designed against rather than a
+           filter — inverting a logo changes a brand's colours, which is the
+           one thing a partner wall must not do. */
+        .pwall-mark-dark {
+          background: #1c1c1c;
+          border-radius: 6px;
+          padding: 0.55rem 0.8rem;
+          height: 56px;
+          width: auto;
+          max-width: 100%;
+          align-self: center;
+        }
+        .pwall-mark-dark img { max-width: 124px; }
         .pwall-cell:hover .pwall-mark img { transform: scale(1.06); }
         .pwall-word {
           font-family: var(--font-heading);

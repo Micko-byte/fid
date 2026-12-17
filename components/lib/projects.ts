@@ -277,6 +277,7 @@ export const projects: Project[] = [
     slug: "woolworths-kenya",
     client: "Woolworths Kenya",
     sector: "Retail & Fashion",
+    logo: "/logos/woolworths-kenya.png",
     years: "Ongoing",
     title: "Influencer & Digital Engagement",
     desc: "Ongoing influencer engagement and digital campaign amplification, connecting Woolworths with modern, style-conscious consumers across social platforms.",
@@ -305,7 +306,6 @@ export const projects: Project[] = [
     ],
     impact: "Reinforced 2nu Boutique's presence within Kenya's contemporary fashion retail space.",
     color: "#750006",
-    logo: "/logos/2nu-kollexion.png",
   },
   {
     slug: "chloride-exide",
@@ -339,7 +339,7 @@ export const projects: Project[] = [
     ],
     impact: "A critical platform for mobilising corporate support, reinforcing Kenya's position on the international rally calendar.",
     color: "#750006",
-    logo: "/logos/wrc-safari-rally.svg",
+    logo: "/logos/wrc-safari-rally.png",
     logoDark: true,
   },
   {
