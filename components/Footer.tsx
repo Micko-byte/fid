@@ -105,10 +105,10 @@ export default function Footer() {
           speed={0.85}
           style={{ position: "relative", zIndex: 1, width: "min(100%, clamp(420px, 70vw, 940px))" }}
         />
-        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.04em", color: "rgba(28,28,28,0.86)", textAlign: "center", maxWidth: "42ch", lineHeight: 1.6 }}>
+        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "clamp(0.86rem, 1.1vw, 0.98rem)", letterSpacing: "0.03em", color: "rgba(28,28,28,0.86)", textAlign: "center", maxWidth: "46ch", lineHeight: 1.6 }}>
           FID &amp; Co. is owned &amp; managed by FID Public Relations Ltd.
         </span>
-        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.02em", color: "rgba(28,28,28,0.72)", marginTop: "0.1rem" }}>
+        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "clamp(0.82rem, 1vw, 0.92rem)", letterSpacing: "0.02em", color: "rgba(28,28,28,0.72)", marginTop: "0.25rem", textAlign: "center" }}>
           Built in Nairobi, for brands, institutions and cultural platforms across Africa.
         </span>
       </div>
