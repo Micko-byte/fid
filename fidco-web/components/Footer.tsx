@@ -82,7 +82,21 @@ export default function Footer() {
 
       {/* ── Big logo banner below the footer ── */}
       <div className="bg-brand-texture" style={{ position: "relative", zIndex: 2, width: "100%", padding: "clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,5vw,6rem)", display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem", overflow: "hidden" }}>
-        <div aria-hidden className="brand-pattern-teal" style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.34 }} />
+        {/* The block already carries the maroon maze from .bg-brand-texture at a
+            60px pitch; this teal lattice runs at 80px. Two diagonal grids of
+            different pitch beat against each other, and the sign-off lines
+            below are 0.72rem — the lattice strokes ended up the same weight as
+            the letterforms. Fade the decoration out of the middle so it frames
+            the lockup instead of running underneath the words. */}
+        <div
+          aria-hidden
+          className="brand-pattern-teal"
+          style={{
+            position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.34,
+            maskImage: "radial-gradient(ellipse 72% 86% at 50% 54%, transparent 48%, #000 92%)",
+            WebkitMaskImage: "radial-gradient(ellipse 72% 86% at 50% 54%, transparent 48%, #000 92%)",
+          }}
+        />
         {/* Draws itself when it is scrolled to, matching the intro. The
             lockup carries its own tagline, so the separate line that used to
             sit under it would have said Insight / Strategy / Impact twice. */}
@@ -91,10 +105,10 @@ export default function Footer() {
           speed={0.85}
           style={{ position: "relative", zIndex: 1, width: "min(100%, clamp(420px, 70vw, 940px))" }}
         />
-        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.04em", color: "rgba(28,28,28,0.72)", textAlign: "center", maxWidth: "42ch", lineHeight: 1.6 }}>
+        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.04em", color: "rgba(28,28,28,0.86)", textAlign: "center", maxWidth: "42ch", lineHeight: 1.6 }}>
           FID &amp; Co. is owned &amp; managed by FID Public Relations Ltd.
         </span>
-        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.02em", color: "rgba(28,28,28,0.55)", marginTop: "0.1rem" }}>
+        <span style={{ position: "relative", zIndex: 1, fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.02em", color: "rgba(28,28,28,0.72)", marginTop: "0.1rem" }}>
           Built in Nairobi, for brands, institutions and cultural platforms across Africa.
         </span>
       </div>
