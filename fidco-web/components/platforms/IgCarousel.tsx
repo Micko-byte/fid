@@ -11,6 +11,12 @@ import { InstagramLogo, Play } from "@phosphor-icons/react";
 interface IgTile {
   src: string;
   isVideo?: boolean;
+  /** The post's own Instagram URL. Behold gives one per post; without it a
+   *  tile can only fall back to the profile, which is what every tile used
+   *  to do — clicking any of them landed you on @fidpr rather than the post
+   *  you clicked. The seeded fallback photos have no permalink, so those
+   *  still go to the profile. */
+  link?: string;
 }
 
 export default function IgCarousel({
@@ -64,7 +70,13 @@ export default function IgCarousel({
           children.slice(0, 4).forEach((m: unknown) => {
             const src = pick(m) || pick(p);
             if (src && !next.some((t) => t.src === src)) {
-              next.push({ src, isVideo: p.mediaType === "VIDEO" });
+              next.push({
+                src,
+                isVideo: p.mediaType === "VIDEO",
+                // Every image of a carousel album points at the album's own
+                // post, which is where a click should land.
+                link: typeof p.permalink === "string" ? p.permalink : undefined,
+              });
             }
           });
         });
@@ -121,10 +133,10 @@ export default function IgCarousel({
         {visible.map((t) => (
           <a
             key={t.src}
-            href={href}
+            href={t.link || href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View on Instagram"
+            aria-label={t.link ? "Open this post on Instagram" : "View on Instagram"}
             style={{ display: "block", position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: `${accent}12` }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

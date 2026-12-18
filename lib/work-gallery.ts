@@ -40,6 +40,33 @@ export const projectGalleryImages: Record<string, WorkImage[]> = {
     { src: cl("auf-02"), label: "Delegate experience" },
     { src: cl("auf-03"), label: "Stakeholder dialogue" },
   ],
+  // Twenty frames chosen from the 68-shot summit set: the plenary and panel
+  // stages, the speakers at the podium, the room, the cultural welcome and
+  // the dinner. The set also held a long run of near-identical greeting
+  // shots against the same glass wall — one of those stands for the rest
+  // rather than twenty variations of the same handshake.
+  "the-trust-summit-2026": [
+    { src: "/photos/projects/the-trust-summit/ts-01.jpg", label: "High-Level Panel — The Trust Imperative in a Multipolar Global Landscape" },
+    { src: "/photos/projects/the-trust-summit/ts-02.jpg", label: "The Trust Summit 2026 — Nairobi" },
+    { src: "/photos/projects/the-trust-summit/ts-03.jpg", label: "Nairobi Dialogue on Trust" },
+    { src: "/photos/projects/the-trust-summit/ts-04.jpg", label: "Keynote address" },
+    { src: "/photos/projects/the-trust-summit/ts-05.jpg", label: "Trust Beyond Borders — Leaders' Day" },
+    { src: "/photos/projects/the-trust-summit/ts-06.jpg", label: "Opening plenary" },
+    { src: "/photos/projects/the-trust-summit/ts-07.jpg", label: "Delegates in session" },
+    { src: "/photos/projects/the-trust-summit/ts-08.jpg", label: "Glee Hotel, Nairobi — the summit floor" },
+    { src: "/photos/projects/the-trust-summit/ts-09.jpg", label: "The Future of Cooperation" },
+    { src: "/photos/projects/the-trust-summit/ts-10.jpg", label: "Summit performance" },
+    { src: "/photos/projects/the-trust-summit/ts-11.jpg", label: "Cultural welcome" },
+    { src: "/photos/projects/the-trust-summit/ts-12.jpg", label: "Cultural performance" },
+    { src: "/photos/projects/the-trust-summit/ts-13.jpg", label: "Day 02 — on stage" },
+    { src: "/photos/projects/the-trust-summit/ts-14.jpg", label: "The Trust Summit 2026" },
+    { src: "/photos/projects/the-trust-summit/ts-15.jpg", label: "The Trust Summit Dinner" },
+    { src: "/photos/projects/the-trust-summit/ts-16.jpg", label: "The Trust Summit Dinner" },
+    { src: "/photos/projects/the-trust-summit/ts-17.jpg", label: "Delegates at the summit" },
+    { src: "/photos/projects/the-trust-summit/ts-18.jpg", label: "Pre-Summit Leadership Breakfast, Capital Club" },
+    { src: "/photos/projects/the-trust-summit/ts-19.jpg", label: "Delegates at the summit" },
+    { src: "/photos/projects/the-trust-summit/ts-20.jpg", label: "The Trust Summit 2026 — Nairobi" },
+  ],
   "utamaduni-day": [
     { src: cl("utd-01"), label: "State Department for Culture — Utamaduni Day" },
     { src: cl("utd-02"), label: "State Department for Culture — Utamaduni Day" },

@@ -100,6 +100,27 @@ export const projects: Project[] = [
     logo: "/logos/auf.png",
   },
   {
+    slug: "the-trust-summit-2026",
+    client: "Africa Leadership and Dialogue Institute (ALADI)",
+    sector: "Government & Public Institutions",
+    years: "2026",
+    title: "The Trust Summit 2026",
+    desc: "Integrated digital communications and content production for The Trust Summit — from the Pre-Summit Leadership Breakfast at Capital Club through three days at Glee Hotel, Nairobi. Beyond the summit: amplifying conversations that matter.",
+    body: "Trust is more than a conversation. It is the foundation upon which institutions, relationships and societies are built. Under the theme “Weaving Trust: Binding Strands for a Stronger Global Order,” The Trust Summit 2026 brought together distinguished leaders, policymakers, industry experts and changemakers to explore the role of trust in shaping our collective future. FID & Co. Africa was entrusted with bringing these conversations to life across the digital landscape — capturing the powerful conversations, cultural moments, influential personalities and human stories that defined the Summit. Our engagement extended beyond the physical event. Through a sustained post-Summit digital campaign, we transformed key discussions into accessible, thought-provoking content designed to engage wider audiences, amplify diverse perspectives and keep the conversation alive. From the boardroom to the digital timeline, from distinguished global leaders to everyday voices, our approach was anchored in one powerful idea: the Summit started the conversation — now it is your turn.",
+    scope: [
+      "Digital communications strategy and creative direction",
+      "Real-time social media coverage and platform management",
+      "Professional photography and videography",
+      "Short-form video production, interviews and vox pops",
+      "Social media copywriting, storytelling and content development",
+      "Interactive polls, motion graphics and audience-led content",
+      "Post-Summit digital amplification and performance reporting",
+    ],
+    impact:
+      "A dialogue of global significance carried beyond the room — delivered in partnership with ALADI, Julie Gichuru, Georgie Ndirangu and the wider Trust Summit team.",
+    color: "#1B3A6B",
+  },
+  {
     slug: "utamaduni-day",
     client: "State Department for Culture, Arts & Heritage",
     sector: "Government & Public Institutions",
