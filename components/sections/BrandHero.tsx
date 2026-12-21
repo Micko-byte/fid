@@ -7,7 +7,14 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SLIDE_MS = 5000;
+const cloudinary = (id: string) =>
+  `https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,c_fill,g_auto,w_1920,h_1200/FID/${id}`;
 const HERO_SLIDES = [
+  { type: "single" as const, images: [cloudinary("hero-people-03")] },
+  { type: "single" as const, images: [cloudinary("hero-lcw-01")] },
+  { type: "single" as const, images: [cloudinary("hero-cafenbo-01")] },
+  { type: "single" as const, images: [cloudinary("hero-kingfisher-01")] },
+  { type: "single" as const, images: [cloudinary("hero-auf-01")] },
   { type: "single" as const, images: ["/photos/hero/hero-suhba-attendee.jpg"] },
   {
     type: "split" as const,
