@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import BrandWordmark from "@/components/ui/BrandWordmark";
 import LineSidebar from "@/components/ui/LineSidebar";
 import LogoMark from "@/components/graphics/LogoMark";
@@ -21,6 +21,7 @@ const navLinks = [
 export default function Nav() {
   const navRef   = useRef<HTMLElement>(null);
   const router   = useRouter();
+  const pathname = usePathname();
   const [menuOpen,  setMenuOpen]  = useState(false);
   const [scrolled,  setScrolled]  = useState(false);
   const [isMobile,  setIsMobile]  = useState(false);
@@ -39,7 +40,14 @@ export default function Nav() {
       const l = (window as unknown as { __lenis?: LenisLike }).__lenis;
       return l ? l.scroll : window.scrollY;
     };
-    const onScroll = () => setScrolled(getY() > 24);
+    const onScroll = () => {
+      if (pathname === "/") {
+        const hero = document.querySelector(".brand-hero-section");
+        setScrolled(hero ? hero.getBoundingClientRect().bottom <= 0 : getY() > window.innerHeight);
+      } else {
+        setScrolled(getY() > 24);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
 
     let lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
@@ -61,7 +69,7 @@ export default function Nav() {
       if (poll) clearInterval(poll);
       if (lenis) lenis.off("scroll", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <>
@@ -69,6 +77,7 @@ export default function Nav() {
       <nav
   ref={navRef}
   className="brand-nav-container"
+  data-hidden={pathname === "/" && !scrolled ? "true" : undefined}
   aria-label="Main navigation"
   style={{
     position: "fixed",
@@ -85,7 +94,7 @@ export default function Nav() {
     WebkitBackdropFilter: "blur(16px)",
     borderBottom: "1px solid rgba(0,0,0,0.08)",
     boxShadow: "0 2px 12px rgba(0,0,0,.08)",
-    transition: "box-shadow 0.3s, transform 0.3s",
+    transition: "box-shadow 0.3s, transform 0.3s, opacity 0.3s",
   }}
 >
       <div
@@ -262,6 +271,11 @@ export default function Nav() {
       </AnimatePresence>
 
       <style>{`
+        .brand-nav-container[data-hidden="true"] {
+          transform: translate(-50%, -150%) !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+        }
         @media (min-width: 901px) { .nav-burger-btn { display: none !important; } }
         /* Seven links plus Book us need more room than six did. Between the
            mobile breakpoint and 1100px the row ran past the bar, so the
@@ -289,6 +303,11 @@ export default function Nav() {
     box-shadow: 0 2px 12px rgba(0,0,0,.08) !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+  }
+  .brand-nav-container[data-hidden="true"] {
+    transform: translateY(-110%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .brand-nav-container > div {
     height: 64px !important;
