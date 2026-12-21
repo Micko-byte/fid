@@ -60,11 +60,30 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
-/** Edition II photos currently available in the site library. */
-const SUHBA_II_GALLERY = [
-  "/photos/platforms/suhba-series/suhba-ii-feature.jpg",
-  "/photos/platforms/suhba-series/suhba-ii-attendees.jpg",
+/** Twenty distinct people photos curated from the shared photo library. */
+export const PEOPLE_PHOTOS = [
+  "/photos/hero/hero-allso-01.jpg",
+  "/photos/hero/hero-auf-01.jpg",
+  "/photos/hero/hero-cafenbo-01.jpg",
+  "/photos/hero/hero-cafenbo-02.jpg",
+  "/photos/hero/hero-glam-01.jpg",
+  "/photos/hero/hero-kingfisher-01.jpg",
+  "/photos/hero/hero-kingfisher-02.jpg",
+  "/photos/hero/hero-lcw-01.jpg",
+  "/photos/hero/hero-lcw-02.jpg",
+  "/photos/hero/hero-medigah-01.jpg",
+  "/photos/hero/hero-medigah-02.jpg",
+  "/photos/hero/hero-people-01.jpg",
+  "/photos/hero/hero-people-02.jpg",
+  "/photos/hero/hero-people-03.jpg",
+  "/photos/hero/hero-people-04.jpg",
+  "/photos/hero/hero-plascon-01.jpg",
+  "/photos/hero/hero-plascon-02.jpg",
+  "/photos/hero/hero-suhba-attendee.jpg",
+  "/photos/hero/hero-suhba-two-women.jpg",
+  "/photos/hero/hero-trust-summit-keynote.jpg",
 ];
+const SUHBA_II_GALLERY = PEOPLE_PHOTOS;
 
 export const platforms: OwnedPlatform[] = [
   {
