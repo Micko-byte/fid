@@ -77,7 +77,7 @@ export default function Nav() {
       <nav
   ref={navRef}
   className="brand-nav-container"
-  data-hidden={pathname === "/" && !scrolled ? "true" : undefined}
+  data-hero={pathname === "/" && !scrolled ? "true" : undefined}
   aria-label="Main navigation"
   style={{
     position: "fixed",
@@ -94,7 +94,7 @@ export default function Nav() {
     WebkitBackdropFilter: "blur(16px)",
     borderBottom: "1px solid rgba(0,0,0,0.08)",
     boxShadow: "0 2px 12px rgba(0,0,0,.08)",
-    transition: "box-shadow 0.3s, transform 0.3s, opacity 0.3s",
+    transition: "top 0.55s cubic-bezier(0.22,1,0.36,1), width 0.55s cubic-bezier(0.22,1,0.36,1), max-width 0.55s cubic-bezier(0.22,1,0.36,1), border-radius 0.45s ease, background-color 0.4s ease, backdrop-filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease, transform 0.45s ease",
   }}
 >
       <div
@@ -271,10 +271,22 @@ export default function Nav() {
       </AnimatePresence>
 
       <style>{`
-        .brand-nav-container[data-hidden="true"] {
-          transform: translate(-50%, -150%) !important;
-          opacity: 0 !important;
-          pointer-events: none !important;
+        .brand-nav-container[data-hero="true"] {
+          top: 0 !important;
+          width: 100% !important;
+          max-width: 100vw !important;
+          border-radius: 0 !important;
+          background: rgba(38,0,0,0.16) !important;
+          backdrop-filter: blur(2px) !important;
+          -webkit-backdrop-filter: blur(2px) !important;
+          border-bottom-color: rgba(255,255,255,0.12) !important;
+          box-shadow: none !important;
+        }
+        .brand-nav-container[data-hero="true"] .nav-links-desktop > a:nth-child(-n+7) {
+          color: #fff !important;
+        }
+        .brand-nav-container[data-hero="true"] .nav-links-desktop > a:nth-child(-n+7):hover {
+          color: #e6b47e !important;
         }
         @media (min-width: 901px) { .nav-burger-btn { display: none !important; } }
         /* Seven links plus Book us need more room than six did. Between the
@@ -304,10 +316,16 @@ export default function Nav() {
     opacity: 1 !important;
     pointer-events: auto !important;
   }
-  .brand-nav-container[data-hidden="true"] {
-    transform: translateY(-110%) !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+  .brand-nav-container[data-hero="true"] {
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+    background: rgba(38,0,0,0.16) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    border-bottom-color: rgba(255,255,255,0.12) !important;
+    box-shadow: none !important;
   }
   .brand-nav-container > div {
     height: 64px !important;
