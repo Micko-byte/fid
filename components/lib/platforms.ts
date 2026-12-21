@@ -60,12 +60,11 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
-/** Edition II gallery — twenty character-led event frames selected from the
- *  supplied photo archive, including speakers, guests and cultural moments. */
-const SUHBA_II_GALLERY = Array.from(
-  { length: 20 },
-  (_, index) => `/photos/projects/the-trust-summit/ts-${String(index + 1).padStart(2, "0")}.jpg`,
-);
+/** Edition II photos currently available in the site library. */
+const SUHBA_II_GALLERY = [
+  "/photos/platforms/suhba-series/suhba-ii-feature.jpg",
+  "/photos/platforms/suhba-series/suhba-ii-attendees.jpg",
+];
 
 export const platforms: OwnedPlatform[] = [
   {

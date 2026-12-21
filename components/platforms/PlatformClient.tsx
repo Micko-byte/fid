@@ -164,7 +164,7 @@ function EditionBlock({
                     src={src}
                     alt={`${platformName} — ${ed.label}, ${ed.title}, image ${i + 1}`}
                     loading={index === 0 && i < 3 ? "eager" : "lazy"}
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }}
                   />
                 </motion.figure>
               ))}
