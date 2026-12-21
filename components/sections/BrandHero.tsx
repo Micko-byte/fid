@@ -71,7 +71,7 @@ export default function BrandHero() {
               style={{
                 width: "100%",
                 height: "100%",
-                objectFit: slide.type === "split" ? "contain" : "cover",
+                objectFit: "cover",
                 background: "#260000",
                 transform: i === active ? "scale(1.035)" : "scale(1)",
                 transition: "transform 6s ease-out",

@@ -64,7 +64,6 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
 const SUHBA_II_GALLERY = [
   "1r8g6j658EajZ33j_0EP0B9HRwx_FyS1l",
   "1aOebtb8eDl7U1B1Gqqn6uCGKos-TGSni",
-  "1ZVKHXZeOn5Bf9GGrCKFmiyy0Wrz-E2x3",
   "1kWjEhGdc7p4mqZLoAFUSjG9gq7RnVSto",
   "13lx3BMEjSA-FYyjXoYfoV2kKGDYhvPfI",
   "1uDQU9FKUTqi2z8WXqhV_rAL4-eh3PieF",
@@ -72,6 +71,25 @@ const SUHBA_II_GALLERY = [
   "1-_qf9V7AuZ9WxwZkrkYdImIOrzR1dDWJ",
   "1ImicYON7dVovRqgl1xm-xWi72flTfqXy",
   "1AisoOmYJsOSoeKG3GgbBSn7iAC51V03P",
+  "19vf7HH4cRGW0Gu-h2gmSfoz39p5v6Z78",
+  "13atFsI0KRWUiMOxs7mZdr61YX5wBMFyj",
+  "1g3wqbBhhMMFgka65IMeOpBNZXoNykVjv",
+  "1sao9ChW_q5KmU6Y0EZuU_MhyuH1uUFCs",
+  "1RYPZEpsRqBq_YXaMNXtcWAL15nLV7u6D",
+  "1YF5sU2DuvEzxvzryed7b9PADe16_AzU0",
+  "1ddeJuxjAvfmkaqbueSS2lHXrjxaMr4ZG",
+  "1kwQz-TQi5M3VeWisOpqA_9_Tnxmb8kb0",
+  "1JQ49KSJATpyzdGRYX1kkWBm8nkjp9f6t",
+  "1jpRjfPukyox0PYQLkyftSZgPFzg5EXp3",
+  "1cBXt0LaH5vqNcea8WzrvoPvN4KJOGCDA",
+  "115gFdVZXU9okU1RBeD6XFYpSyAt-MHT6",
+  "1gAzCnBlLRYDsLf769XYgZ2BkNM0WBkxK",
+  "1ZkTcELtUThVPVwxJ0JL-JZVQ5RxLaNxw",
+  "193ti5HeolTG1QHC7WMzVo7XvLa0s10XD",
+  "11pGx8VQ3ETQto8p9N0oZls0xfjxlLL_C",
+  "1LUdhT-atkyrJDhRLIVdM4UXV_uPihMuG",
+  "1JNmHtp3J-e1tIUVHlBNhInjLYJyEGPPp",
+  "1MkPLq_Ux1kYlUt3Cxz8wEU8Pr8NbgquS",
 ].map((id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`);
 
 export const platforms: OwnedPlatform[] = [
