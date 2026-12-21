@@ -1,26 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { InstagramLogo } from "@phosphor-icons/react";
+import { useState } from "react";
+import { WhatsappLogo } from "@phosphor-icons/react";
 
-const INSTAGRAM = "https://www.instagram.com/fidpr/";
+const WHATSAPP = "https://wa.me/254797690609";
 
-/** Floating social button. Was WhatsApp; Farida asked for Instagram instead. */
 export default function WhatsAppButton() {
-  const [mounted, setMounted] = useState(false);
   const [hover, setHover] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-
-  const href = INSTAGRAM;
 
   return (
     <a
-      href={href}
+      href={WHATSAPP}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Follow FID &amp; Co. on Instagram"
+      aria-label="Chat with FID &amp; Co. on WhatsApp"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
@@ -57,7 +50,7 @@ export default function WhatsAppButton() {
           transition: "max-width 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s, padding 0.4s, margin 0.4s",
         }}
       >
-        Follow us
+        Chat with us
       </span>
 
       {/* Circular FAB */}
@@ -70,11 +63,11 @@ export default function WhatsAppButton() {
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #f09433 0%, #dc2743 45%, #bc1888 100%)",
+          background: "#25d366",
           color: "#ffffff",
           boxShadow: hover
-            ? "0 14px 36px rgba(188,24,136,0.45), 0 6px 14px rgba(0,0,0,0.25)"
-            : "0 10px 28px rgba(188,24,136,0.32), 0 4px 10px rgba(0,0,0,0.2)",
+            ? "0 14px 36px rgba(37,211,102,0.4), 0 6px 14px rgba(0,0,0,0.25)"
+            : "0 10px 28px rgba(37,211,102,0.3), 0 4px 10px rgba(0,0,0,0.2)",
           border: "1px solid rgba(255,255,255,0.18)",
           transform: hover ? "translateY(-3px) scale(1.04)" : "translateY(0)",
           transition: "transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s",
@@ -87,7 +80,7 @@ export default function WhatsAppButton() {
             position: "absolute",
             inset: 0,
             borderRadius: "999px",
-            border: "2px solid rgba(220,39,67,0.55)",
+            border: "2px solid rgba(37,211,102,0.55)",
             animation: "fid-wa-ping 2.4s cubic-bezier(0,0,0.2,1) infinite",
           }}
         />
@@ -101,11 +94,11 @@ export default function WhatsAppButton() {
             width: "13px",
             height: "13px",
             borderRadius: "999px",
-            background: "#d98038",
+            background: "#b8f5ce",
             border: "2px solid #260000",
           }}
         />
-        <InstagramLogo size={30} weight="fill" />
+        <WhatsappLogo size={30} weight="fill" />
       </span>
 
       <style>{`

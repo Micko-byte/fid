@@ -5,7 +5,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { ArrowLeft, ArrowRight, X, House } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X, House } from "@phosphor-icons/react";
 import Footer from "@/components/Footer";
 import { getPlatformsForWorkSector, getProjectsForWorkSector, getWorkSectorMeta, type WorkSectorSlug } from "@/components/lib/work-sectors";
 import { projectGalleryImages } from "@/lib/work-gallery";
@@ -112,6 +112,7 @@ type Entry = {
   logo?: string;
   logoDark?: boolean;
   href?: string;
+  caseStudyHref?: string;
   gallery: string[];
 };
 
@@ -372,7 +373,7 @@ function Panel({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.8, delay: 0.16, ease: EASE }}
-        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: "rgba(28,28,28,0.72)", maxWidth: "52ch", margin: "1.8rem 0 0" }}
+        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: entry.slug === "national-minorities-day" ? "#1c1c1c" : "rgba(28,28,28,0.72)", maxWidth: "52ch", margin: "1.8rem 0 0" }}
       >
         {entry.body}
       </motion.p>
@@ -431,8 +432,26 @@ function Panel({
         />
       ) : null}
 
+      {entry.caseStudyHref ? (
+        <Link
+          href={entry.caseStudyHref}
+          className="wsp-case-study-link"
+          aria-label={`Open ${entry.title} case study`}
+        >
+          Open case study <ArrowUpRight size={15} weight="bold" />
+        </Link>
+      ) : null}
+
       <style>{`
         .wsp-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.4rem, 1vw, 0.7rem); }
+        .wsp-case-study-link {
+          display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+          margin-top: 1.4rem; padding: 0.85rem 1.25rem; border-radius: 999px;
+          background: #750006; color: #f5f2ec; text-decoration: none;
+          font: 700 0.68rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase;
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .wsp-case-study-link:hover { background: #520004; transform: translateY(-2px); }
         .wsp-gallery-tile {
           position: relative; padding: 0; border: none; cursor: pointer; background: #e8e0d8;
           aspect-ratio: 1/1; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 22px rgba(38,0,0,0.1);
@@ -460,7 +479,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
   const [active, setActive] = useState(0);
   const onActive = useCallback((i: number) => setActive(i), []);
   const [gallery, setGallery] = useState<{ images: string[]; title: string; start: number } | null>(null);
-  const onOpenGallery = useCallback((images: string[], title: string, start = 0) => setGallery({ images, title, start }), []);
+  const onOpenGallery = useCallback((images: string[], title: string, start = 0) => setGallery({ images, title, start }), [setGallery]);
 
   // Entrance — the shared image travels from its card position on the previous
   // page directly into the hero slot here (no fullscreen in between).
@@ -492,8 +511,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
   }, [entrance]);
 
   const goBack = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) router.back();
-    else router.push("/work");
+    router.push("/");
   };
 
   if (!meta) return null;
@@ -516,6 +534,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
             inset: v.inset,
             logo: v.logo,
             logoDark: v.logoDark,
+            caseStudyHref: `/work/${p.slug}`,
             gallery: v.gallery ?? [v.image, v.inset].filter((s): s is string => Boolean(s)),
           };
         });
@@ -533,6 +552,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
         inset: imgs[1] ? toSrc(imgs[1].src) : undefined,
         logo: p.logo,
         logoDark: p.logoDark,
+        caseStudyHref: `/work/${p.slug}`,
         gallery: imgs.map((im) => toSrc(im.src)),
       }];
     }),

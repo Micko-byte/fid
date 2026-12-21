@@ -157,7 +157,14 @@ export function getWorkSectorSlugFromProject(project: Pick<Project, "sector" | "
 }
 
 export function getProjectsForWorkSector(slug: WorkSectorSlug): Project[] {
-  return projects.filter((project) => getWorkSectorSlugFromProject(project) === slug);
+  const sectorProjects = projects.filter((project) => getWorkSectorSlugFromProject(project) === slug);
+  if (slug !== "government") return sectorProjects;
+
+  return sectorProjects.sort((a, b) => {
+    if (a.slug === "the-trust-summit-2026") return -1;
+    if (b.slug === "the-trust-summit-2026") return 1;
+    return 0;
+  });
 }
 
 export function getPlatformsForWorkSector(slug: WorkSectorSlug): OwnedPlatform[] {

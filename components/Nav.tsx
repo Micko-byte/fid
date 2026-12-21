@@ -11,10 +11,10 @@ import LogoMark from "@/components/graphics/LogoMark";
 const navLinks = [
   { label: "About",     href: "/#about" },
   { label: "Expertise", href: "/#services" },
-  { label: "Work",      href: "/#work" },
+  { label: "Work",      href: "/work" },
   { label: "Partners",  href: "/partners" },
   { label: "Events",    href: "/events" },
-  { label: "Insights",  href: "/#insights" },
+  { label: "Insights",  href: "/insights" },
   { label: "Contact",   href: "/#contact" },
 ];
 

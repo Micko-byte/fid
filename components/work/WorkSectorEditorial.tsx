@@ -59,7 +59,7 @@ function SectorCard({ slug, short, index }: { slug: WorkSectorSlug; short: strin
 
         <div className="wse-cta">
           {flagship && (
-            <Link href={`/work?p=${flagship.slug}`} className="wse-btn wse-btn--solid">
+            <Link href={`/work/${flagship.slug}`} className="wse-btn wse-btn--solid">
               Open case study <ArrowUpRight size={15} weight="bold" />
             </Link>
           )}
