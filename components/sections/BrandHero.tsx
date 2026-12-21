@@ -60,12 +60,16 @@ export default function BrandHero() {
           className="brand-hero-slide"
           style={{
             position: "absolute",
-            inset: 0,
+            top: i >= 5 ? "104px" : 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
             width: "100%",
-            height: "100%",
-            objectFit: "cover",
+            height: i >= 5 ? "calc(100% - 104px)" : "100%",
+            objectFit: i >= 5 ? "contain" : "cover",
             opacity: i === active ? 1 : 0,
-            transform: i === active ? "scale(1.06)" : "scale(1)",
+            transform: i === active && i < 5 ? "scale(1.06)" : "scale(1)",
+            background: "#260000",
             transition: "opacity 1.2s ease, transform 6s ease-out",
           }}
         />
@@ -254,6 +258,10 @@ export default function BrandHero() {
           }
           .brand-hero-scrim {
             background: linear-gradient(to bottom, rgba(38,0,0,0.45) 0%, rgba(38,0,0,0.25) 40%, rgba(38,0,0,0.9) 100%) !important;
+          }
+          .brand-hero-slide:nth-of-type(n + 6) {
+            top: 72px !important;
+            height: calc(100% - 72px) !important;
           }
           .brand-hero-content {
             padding: clamp(1.5rem, 6vw, 2rem);
