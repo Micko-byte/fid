@@ -18,6 +18,10 @@ const HERO_SLIDES = [
     type: "split" as const,
     images: ["/photos/hero/hero-suhba-two-women.jpg", "/photos/hero/hero-trust-summit-keynote.jpg"],
   },
+  {
+    type: "single" as const,
+    images: ["https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/auf-2026"],
+  },
 ];
 
 export default function BrandHero() {
