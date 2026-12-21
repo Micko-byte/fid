@@ -318,7 +318,7 @@ function Panel({
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.6 }}
-        style={{ fontFamily: "var(--font-body)", fontSize: "0.68rem", letterSpacing: "0.26em", color: "rgba(28,28,28,0.45)", fontWeight: 600 }}
+        style={{ fontFamily: "var(--font-body)", fontSize: "0.68rem", letterSpacing: "0.26em", color: "rgba(28,28,28,0.72)", fontWeight: 700 }}
       >
         ({String(i + 1).padStart(2, "0")})
       </motion.span>
@@ -373,7 +373,7 @@ function Panel({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.8, delay: 0.16, ease: EASE }}
-        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: entry.slug === "national-minorities-day" ? "#1c1c1c" : "rgba(28,28,28,0.72)", maxWidth: "52ch", margin: "1.8rem 0 0" }}
+        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: "#1c1c1c", fontWeight: 500, maxWidth: "52ch", margin: "1.8rem 0 0" }}
       >
         {entry.body}
       </motion.p>
@@ -384,7 +384,7 @@ function Panel({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, delay: 0.22 }}
-          style={{ fontFamily: "var(--font-body)", fontSize: "0.72rem", letterSpacing: "0.08em", lineHeight: 2, color: "rgba(28,28,28,0.5)", maxWidth: "56ch", margin: "1.6rem 0 0", textTransform: "uppercase" }}
+          style={{ fontFamily: "var(--font-body)", fontSize: "0.74rem", letterSpacing: "0.06em", lineHeight: 2, color: "rgba(28,28,28,0.82)", fontWeight: 600, maxWidth: "56ch", margin: "1.6rem 0 0", textTransform: "uppercase" }}
         >
           {entry.bullets.slice(0, 4).join("  ·  ")}
         </motion.p>
@@ -581,7 +581,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
 
   return (
     <main style={{ minHeight: "100vh", background: "#f5f2ec", color: "#1c1c1c", position: "relative" }}>
-      <BrandBackdrop variant="cream" opacity={0.42} seed={sector} />
+      <BrandBackdrop variant="cream" opacity={0.24} seed={sector} />
       <section style={{ position: "relative", overflow: "hidden", padding: "clamp(1rem,2.5vw,1.5rem) 0 0" }}>
         <div className="section-shell" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", position: "relative", zIndex: 1 }}>
           <button

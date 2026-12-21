@@ -94,10 +94,10 @@ export function seededPatternStyle(seed: string, variant: "light" | "cream" = "c
     ? "/brand/pattern-constellation-cream.jpg"
     : "/brand/pattern-constellation-light.jpg";
   return {
-    backgroundImage: `url('${src}')`,
+    backgroundImage: `linear-gradient(rgba(245,242,236,0.42), rgba(245,242,236,0.42)), url('${src}')`,
     backgroundSize: `${Math.round(780 * (0.82 + ((h >> 16) % 45) / 100))}px auto`,
     backgroundPosition: `${h % 90}% ${(h >> 8) % 90}%`,
     backgroundRepeat: "repeat",
-    backgroundBlendMode: "multiply",
+    backgroundBlendMode: "normal, multiply",
   } as const;
 }

@@ -152,7 +152,7 @@ export default function WorkDetailClient({ project, media = project.media ?? [] 
   return (
     <main className="bg-brand-texture" style={{ color: "#1c1c1c", minHeight: "100vh", position: "relative" }}>
       <IconField tone="light" photo={STOCK.about?.[1]?.src} />
-      <BrandBackdrop variant="cream" opacity={0.42} seed={project.slug} />
+      <BrandBackdrop variant="cream" opacity={0.24} seed={project.slug} />
       <div style={{ position: "relative", zIndex: 1 }}>
 
       {/* ── Sticky back bar ── */}
@@ -163,7 +163,7 @@ export default function WorkDetailClient({ project, media = project.media ?? [] 
         >
           ← All work
         </Link>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "0.68rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(28,28,28,0.4)" }}>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "0.68rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(28,28,28,0.68)", fontWeight: 600 }}>
           FID &amp; Co. — {project.sector}
         </span>
       </div>
@@ -214,7 +214,7 @@ export default function WorkDetailClient({ project, media = project.media ?? [] 
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
               style={{ display: "flex", gap: "0.75rem", marginBottom: "clamp(1.5rem,3vw,2.5rem)", flexWrap: "wrap" }}>
               {[project.sector, project.years].map((tag, i) => (
-                <span key={i} style={{ fontFamily: "var(--font-body)", fontSize: "0.66rem", letterSpacing: "0.2em", textTransform: "uppercase", color: i === 0 ? "#d98038" : "rgba(28,28,28,0.4)", padding: i === 0 ? "0.35em 0.9em" : "0", background: i === 0 ? "rgba(217,128,56,0.12)" : "transparent", borderRadius: "999px", fontWeight: i === 0 ? 700 : 400 }}>
+                <span key={i} style={{ fontFamily: "var(--font-body)", fontSize: "0.66rem", letterSpacing: "0.2em", textTransform: "uppercase", color: i === 0 ? "#d98038" : "rgba(28,28,28,0.68)", padding: i === 0 ? "0.35em 0.9em" : "0", background: i === 0 ? "rgba(217,128,56,0.12)" : "transparent", borderRadius: "999px", fontWeight: 600 }}>
                   {tag}
                 </span>
               ))}
