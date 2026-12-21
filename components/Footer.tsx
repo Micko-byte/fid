@@ -41,15 +41,15 @@ export default function Footer() {
             <a href="tel:+254797690609" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "0.6rem", color: "rgba(245,242,236,0.72)", fontSize: "0.9rem", marginBottom: "0.8rem", textDecoration: "none" }}>
               +254 797 690 609<Phone size={20} weight="bold" color="#2f7f7a" />
             </a>
-            <a href="https://www.fidco.africa" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "0.6rem", color: "rgba(245,242,236,0.72)", fontSize: "0.9rem", marginBottom: "1.4rem", textDecoration: "none" }}>
+            <a href="https://fidco.africa" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "0.6rem", color: "rgba(245,242,236,0.72)", fontSize: "0.9rem", marginBottom: "1.4rem", textDecoration: "none" }}>
               www.fidco.africa<Globe size={20} weight="bold" color="#2f7f7a" />
             </a>
             <div style={{ display: "flex", gap: "0.75rem", justifyContent: "flex-end" }}>
               {[
-                { Icon: InstagramLogo, href: "https://instagram.com/fidpr/", label: "Instagram" },
-                { Icon: FacebookLogo, href: "https://facebook.com/profile.php?id=100070330230678", label: "Facebook" },
-                { Icon: YoutubeLogo, href: "https://youtube.com/@FIDPR", label: "YouTube" },
-                { Icon: LinkedinLogo, href: "https://www.linkedin.com/company/fidpr", label: "LinkedIn" },
+                { Icon: InstagramLogo, href: "https://www.instagram.com/fidpr/", label: "Instagram" },
+                { Icon: FacebookLogo, href: "https://www.facebook.com/profile.php?id=100070330230678", label: "Facebook" },
+                { Icon: YoutubeLogo, href: "https://www.youtube.com/@FIDPR", label: "YouTube" },
+                { Icon: LinkedinLogo, href: "https://www.linkedin.com/company/fid-pr/", label: "LinkedIn" },
                 { Icon: TiktokLogo, href: "https://www.tiktok.com/@fidpr", label: "TikTok" },
               ].map(({ Icon, href, label }, i) => (
                 <motion.a
