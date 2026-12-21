@@ -82,7 +82,7 @@ export default function MobileHome() {
       <BrandHero />
 
       {/* ── WHO WE ARE ── */}
-      <section className="section-light" style={{ color: "#1c1c1c", padding: `${PY} ${PX}`, position: "relative" }}>
+      <section id="about" className="section-light" style={{ color: "#1c1c1c", padding: `${PY} ${PX}`, position: "relative" }}>
         <FadeUp>
           <MobileEyebrow tone="light" color="#750006">Who we are</MobileEyebrow>
         </FadeUp>
@@ -157,7 +157,7 @@ export default function MobileHome() {
       </section>
 
       {/* ── OUR EXPERTISE (rotating dials, 2-1-2) ── */}
-      <section style={{ position: "relative", overflow: "hidden", background: "#750006", color: "#f5f2ec", padding: `${PY} ${PX}` }}>
+      <section id="services" style={{ position: "relative", overflow: "hidden", background: "#750006", color: "#f5f2ec", padding: `${PY} ${PX}` }}>
         <div aria-hidden className="brand-pattern-light" style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.5 }} />
         <div style={{ position: "relative", zIndex: 1 }}>
         <MobileSectionHead title="Our Expertise" href="/services" tone="dark" />
@@ -216,7 +216,7 @@ export default function MobileHome() {
               style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }}
             />
             <div style={{ position: "absolute", right: "6%", bottom: "8%", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.5rem" }}>
-              <a href="/#contact" style={{ background: "#750006", color: "#FFFFFF", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: "0.72rem", padding: "0.7rem 1.2rem", borderRadius: "999px", textDecoration: "none" }}>Book us</a>
+              <Link href="/#contact" style={{ background: "#750006", color: "#FFFFFF", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: "0.72rem", padding: "0.7rem 1.2rem", borderRadius: "999px", textDecoration: "none" }}>Book us</Link>
               <a href="mailto:info@fidco.africa" style={{ background: "#FFFFFF", color: "#0f0f0f", fontFamily: "var(--font-body)", fontWeight: 700, fontSize: "0.72rem", padding: "0.7rem 1.2rem", borderRadius: "999px", textDecoration: "none", border: "1px solid rgba(15,15,15,0.15)" }}>info@fidco.africa</a>
             </div>
           </div>

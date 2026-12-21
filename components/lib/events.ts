@@ -32,7 +32,7 @@ export const events: FidEvent[] = [
     status: "upcoming",
     description:
       "Following the success of the inaugural edition, the conversation continues. Becoming Her brings women together for a curated high tea experience of meaningful dialogue around identity, leadership and wellbeing. Early Access KES 3,500 · Standard KES 4,000.",
-    image: "https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,w_1800,c_limit/FID/suhba-02",
+    image: "/photos/platforms/suhba-series/suhba-02.jpg",
     ticketUrl: "https://mookh.com/event/suhba-series-by-fid-pr-2/",
   },
   {

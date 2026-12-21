@@ -18,6 +18,9 @@ const HERO_IMAGES = [
   cl("hero-cafenbo-01"),
   cl("hero-kingfisher-01"),
   cl("hero-auf-01"),
+  "/photos/hero/hero-suhba-two-women.jpg",
+  "/photos/hero/hero-suhba-attendee.jpg",
+  "/photos/hero/hero-trust-summit-keynote.jpg",
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;

@@ -372,7 +372,7 @@ function Panel({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.8, delay: 0.16, ease: EASE }}
-        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: "rgba(28,28,28,0.72)", maxWidth: "52ch", margin: "1.8rem 0 0" }}
+        style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", lineHeight: 1.8, color: entry.slug === "national-minorities-day" ? "#1c1c1c" : "rgba(28,28,28,0.72)", maxWidth: "52ch", margin: "1.8rem 0 0" }}
       >
         {entry.body}
       </motion.p>
@@ -460,7 +460,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
   const [active, setActive] = useState(0);
   const onActive = useCallback((i: number) => setActive(i), []);
   const [gallery, setGallery] = useState<{ images: string[]; title: string; start: number } | null>(null);
-  const onOpenGallery = useCallback((images: string[], title: string, start = 0) => setGallery({ images, title, start }), []);
+  const onOpenGallery = useCallback((images: string[], title: string, start = 0) => setGallery({ images, title, start }), [setGallery]);
 
   // Entrance — the shared image travels from its card position on the previous
   // page directly into the hero slot here (no fullscreen in between).
@@ -492,8 +492,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
   }, [entrance]);
 
   const goBack = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) router.back();
-    else router.push("/work");
+    router.push("/");
   };
 
   if (!meta) return null;

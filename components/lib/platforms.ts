@@ -60,14 +60,14 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
-/** Edition II — Becoming Her, October 2026.
- *  The only Edition II upload is the build-out: fifty frames of the room and
- *  the partner activations shot before the doors opened, with no guests in
- *  any of them. These eight are the distinct ones. Swap this for the guest
- *  photography when it comes through. */
-const SUHBA_II_GALLERY = [2, 5, 9, 17, 26, 28, 37, 39].map(
-  (n) => `${CDN}shb2-${String(n).padStart(2, "0")}`,
-);
+/** Edition II — Becoming Her, October 2026. Lead with the attendee moments
+ *  supplied for this update, with the existing event portraits alongside. */
+const SUHBA_II_GALLERY = [
+  "/photos/platforms/suhba-series/suhba-ii-attendees.jpg",
+  "/photos/platforms/suhba-series/suhba-ii-conversation.jpg",
+  "/photos/platforms/suhba-series/suhba-ii-feature.jpg",
+  "/photos/platforms/suhba-series/suhba-ii-arrival.jpg",
+];
 
 export const platforms: OwnedPlatform[] = [
   {
@@ -151,7 +151,7 @@ export const platforms: OwnedPlatform[] = [
         pressSlug: "suhba-series-ii",
         gallery: SUHBA_II_GALLERY,
         galleryNote:
-          "The room and the partner activations, photographed during the build-out on the morning of the event.",
+          "Moments and conversations from Suhba Series — Edition II.",
       },
     ],
     partners: [
