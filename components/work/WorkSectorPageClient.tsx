@@ -5,7 +5,7 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { ArrowLeft, ArrowRight, X, House } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X, House } from "@phosphor-icons/react";
 import Footer from "@/components/Footer";
 import { getPlatformsForWorkSector, getProjectsForWorkSector, getWorkSectorMeta, type WorkSectorSlug } from "@/components/lib/work-sectors";
 import { projectGalleryImages } from "@/lib/work-gallery";
@@ -112,6 +112,7 @@ type Entry = {
   logo?: string;
   logoDark?: boolean;
   href?: string;
+  caseStudyHref?: string;
   gallery: string[];
 };
 
@@ -431,8 +432,26 @@ function Panel({
         />
       ) : null}
 
+      {entry.caseStudyHref ? (
+        <Link
+          href={entry.caseStudyHref}
+          className="wsp-case-study-link"
+          aria-label={`Open ${entry.title} case study`}
+        >
+          Open case study <ArrowUpRight size={15} weight="bold" />
+        </Link>
+      ) : null}
+
       <style>{`
         .wsp-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.4rem, 1vw, 0.7rem); }
+        .wsp-case-study-link {
+          display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+          margin-top: 1.4rem; padding: 0.85rem 1.25rem; border-radius: 999px;
+          background: #750006; color: #f5f2ec; text-decoration: none;
+          font: 700 0.68rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase;
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .wsp-case-study-link:hover { background: #520004; transform: translateY(-2px); }
         .wsp-gallery-tile {
           position: relative; padding: 0; border: none; cursor: pointer; background: #e8e0d8;
           aspect-ratio: 1/1; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 22px rgba(38,0,0,0.1);
@@ -515,6 +534,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
             inset: v.inset,
             logo: v.logo,
             logoDark: v.logoDark,
+            caseStudyHref: `/work/${p.slug}`,
             gallery: v.gallery ?? [v.image, v.inset].filter((s): s is string => Boolean(s)),
           };
         });
@@ -532,6 +552,7 @@ export default function WorkSectorPageClient({ sector, clientSlug = "" }: { sect
         inset: imgs[1] ? toSrc(imgs[1].src) : undefined,
         logo: p.logo,
         logoDark: p.logoDark,
+        caseStudyHref: `/work/${p.slug}`,
         gallery: imgs.map((im) => toSrc(im.src)),
       }];
     }),
