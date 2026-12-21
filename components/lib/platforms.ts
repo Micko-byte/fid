@@ -60,14 +60,12 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
-/** Edition II — Becoming Her, October 2026. Lead with the attendee moments
- *  supplied for this update, with the existing event portraits alongside. */
-const SUHBA_II_GALLERY = [
-  "/photos/platforms/suhba-series/suhba-ii-attendees.jpg",
-  "/photos/platforms/suhba-series/suhba-ii-conversation.jpg",
-  "/photos/platforms/suhba-series/suhba-ii-feature.jpg",
-  "/photos/platforms/suhba-series/suhba-ii-arrival.jpg",
-];
+/** Edition II gallery — twenty character-led event frames selected from the
+ *  supplied photo archive, including speakers, guests and cultural moments. */
+const SUHBA_II_GALLERY = Array.from(
+  { length: 20 },
+  (_, index) => `/photos/projects/the-trust-summit/ts-${String(index + 1).padStart(2, "0")}.jpg`,
+);
 
 export const platforms: OwnedPlatform[] = [
   {
