@@ -60,30 +60,19 @@ const SUHBA_I_GALLERY = [3, 7, 8, 12, 13, 18, 21, 23].map(
   (n) => `${CDN}shb-${String(n).padStart(2, "0")}`,
 );
 
-/** Twenty distinct people photos curated from the shared photo library. */
-export const PEOPLE_PHOTOS = [
-  "/photos/hero/hero-allso-01.jpg",
-  "/photos/hero/hero-auf-01.jpg",
-  "/photos/hero/hero-cafenbo-01.jpg",
-  "/photos/hero/hero-cafenbo-02.jpg",
-  "/photos/hero/hero-glam-01.jpg",
-  "/photos/hero/hero-kingfisher-01.jpg",
-  "/photos/hero/hero-kingfisher-02.jpg",
-  "/photos/hero/hero-lcw-01.jpg",
-  "/photos/hero/hero-lcw-02.jpg",
-  "/photos/hero/hero-medigah-01.jpg",
-  "/photos/hero/hero-medigah-02.jpg",
-  "/photos/hero/hero-people-01.jpg",
-  "/photos/hero/hero-people-02.jpg",
-  "/photos/hero/hero-people-03.jpg",
-  "/photos/hero/hero-people-04.jpg",
-  "/photos/hero/hero-plascon-01.jpg",
-  "/photos/hero/hero-plascon-02.jpg",
-  "/photos/hero/hero-suhba-attendee.jpg",
-  "/photos/hero/hero-suhba-two-women.jpg",
-  "/photos/hero/hero-trust-summit-keynote.jpg",
-];
-const SUHBA_II_GALLERY = PEOPLE_PHOTOS;
+/** Edition II photos supplied by the user in Google Drive. */
+const SUHBA_II_GALLERY = [
+  "1r8g6j658EajZ33j_0EP0B9HRwx_FyS1l",
+  "1aOebtb8eDl7U1B1Gqqn6uCGKos-TGSni",
+  "1ZVKHXZeOn5Bf9GGrCKFmiyy0Wrz-E2x3",
+  "1kWjEhGdc7p4mqZLoAFUSjG9gq7RnVSto",
+  "13lx3BMEjSA-FYyjXoYfoV2kKGDYhvPfI",
+  "1uDQU9FKUTqi2z8WXqhV_rAL4-eh3PieF",
+  "1j30HtHAbRTSkL9VMz9awZjLmhsFFQPD7",
+  "1-_qf9V7AuZ9WxwZkrkYdImIOrzR1dDWJ",
+  "1ImicYON7dVovRqgl1xm-xWi72flTfqXy",
+  "1AisoOmYJsOSoeKG3GgbBSn7iAC51V03P",
+].map((id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`);
 
 export const platforms: OwnedPlatform[] = [
   {

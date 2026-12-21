@@ -4,16 +4,22 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { PEOPLE_PHOTOS } from "@/components/lib/platforms";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SLIDE_MS = 5000;
+const HERO_SLIDES = [
+  { type: "single" as const, images: ["/photos/hero/hero-suhba-attendee.jpg"] },
+  {
+    type: "split" as const,
+    images: ["/photos/hero/hero-suhba-two-women.jpg", "/photos/hero/hero-trust-summit-keynote.jpg"],
+  },
+];
 
 export default function BrandHero() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setActive((n) => (n + 1) % PEOPLE_PHOTOS.length), SLIDE_MS);
+    const t = setInterval(() => setActive((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS);
     return () => clearInterval(t);
   }, []);
 
@@ -32,29 +38,40 @@ export default function BrandHero() {
       }}
     >
       {/* ── Cross-fading image slideshow ── */}
-      {PEOPLE_PHOTOS.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={src}
-          src={src}
-          alt=""
+      {HERO_SLIDES.map((slide, i) => (
+        <div
+          key={slide.images.join("+")}
           aria-hidden
-          loading="eager"
-          className="brand-hero-slide"
+          className={`brand-hero-slide${slide.type === "split" ? " brand-hero-slide--split" : ""}`}
           style={{
             position: "absolute",
-            top: "104px",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: "100%",
-            height: "calc(100% - 104px)",
-            objectFit: "contain",
+            inset: 0,
+            display: "grid",
+            gridTemplateColumns: slide.type === "split" ? "1fr 1fr" : "1fr",
             opacity: i === active ? 1 : 0,
-            background: "#260000",
+            pointerEvents: "none",
             transition: "opacity 1.2s ease",
+            background: "#260000",
           }}
-        />
+        >
+          {slide.images.map((src) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              loading="eager"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: slide.type === "split" ? "contain" : "cover",
+                background: "#260000",
+                transform: i === active ? "scale(1.035)" : "scale(1)",
+                transition: "transform 6s ease-out",
+              }}
+            />
+          ))}
+        </div>
       ))}
 
       {/* Editorial scrim — darker toward the lower-left so the headline reads,
@@ -119,7 +136,7 @@ export default function BrandHero() {
 
         {/* Slide indicators */}
         <div className="brand-hero-dots" aria-hidden>
-          {PEOPLE_PHOTOS.map((_, i) => (
+          {HERO_SLIDES.map((_, i) => (
             <button
               key={i}
               type="button"
