@@ -4,24 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
-
-// Farida's brief: drop the video, use a premium image hero like the reference
-// site. A curated set of the strongest shots from the FID Cloudinary library —
-// editorial studio, fashion, hospitality, glam and government — cross-faded
-// with a slow Ken-Burns drift behind the headline.
-const cl = (id: string) =>
-  `https://res.cloudinary.com/dnrj0hbpy/image/upload/f_auto,q_auto,c_fill,g_auto,w_1920,h_1200/FID/${id}`;
-
-const HERO_IMAGES = [
-  cl("hero-people-03"),
-  cl("hero-lcw-01"),
-  cl("hero-cafenbo-01"),
-  cl("hero-kingfisher-01"),
-  cl("hero-auf-01"),
-  "/photos/hero/hero-suhba-two-women.jpg",
-  "/photos/hero/hero-suhba-attendee.jpg",
-  "/photos/hero/hero-trust-summit-keynote.jpg",
-];
+import { PEOPLE_PHOTOS } from "@/components/lib/platforms";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SLIDE_MS = 5000;
@@ -30,7 +13,7 @@ export default function BrandHero() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setActive((n) => (n + 1) % HERO_IMAGES.length), SLIDE_MS);
+    const t = setInterval(() => setActive((n) => (n + 1) % PEOPLE_PHOTOS.length), SLIDE_MS);
     return () => clearInterval(t);
   }, []);
 
@@ -49,7 +32,7 @@ export default function BrandHero() {
       }}
     >
       {/* ── Cross-fading image slideshow ── */}
-      {HERO_IMAGES.map((src, i) => (
+      {PEOPLE_PHOTOS.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={src}
@@ -60,17 +43,16 @@ export default function BrandHero() {
           className="brand-hero-slide"
           style={{
             position: "absolute",
-            top: i >= 5 ? "104px" : 0,
+            top: "104px",
             left: 0,
             right: 0,
             bottom: 0,
             width: "100%",
-            height: i >= 5 ? "calc(100% - 104px)" : "100%",
-            objectFit: i >= 5 ? "contain" : "cover",
+            height: "calc(100% - 104px)",
+            objectFit: "contain",
             opacity: i === active ? 1 : 0,
-            transform: i === active && i < 5 ? "scale(1.06)" : "scale(1)",
             background: "#260000",
-            transition: "opacity 1.2s ease, transform 6s ease-out",
+            transition: "opacity 1.2s ease",
           }}
         />
       ))}
@@ -137,7 +119,7 @@ export default function BrandHero() {
 
         {/* Slide indicators */}
         <div className="brand-hero-dots" aria-hidden>
-          {HERO_IMAGES.map((_, i) => (
+          {PEOPLE_PHOTOS.map((_, i) => (
             <button
               key={i}
               type="button"
@@ -259,7 +241,7 @@ export default function BrandHero() {
           .brand-hero-scrim {
             background: linear-gradient(to bottom, rgba(38,0,0,0.45) 0%, rgba(38,0,0,0.25) 40%, rgba(38,0,0,0.9) 100%) !important;
           }
-          .brand-hero-slide:nth-of-type(n + 6) {
+          .brand-hero-slide {
             top: 72px !important;
             height: calc(100% - 72px) !important;
           }
